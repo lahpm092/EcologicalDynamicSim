@@ -93,3 +93,19 @@ consistent with the Monte Carlo "progress" outcome rate.
 Additive, backward-compatible fields → bump patch (1.0.x) and note here. Renames/retypes/removals →
 bump minor or major, regenerate schemas + fixtures + TS types, and re-run the validator on both sides.
 The `version` string appears in `device_catalog.json` and `roster.json`.
+
+### v1.1.0 (additive — 2026-07-15)
+
+Two **additive** artifacts for individualized plans + team analytics. No existing schema, fixture,
+or enum changed; v1.0.0 consumers are unaffected.
+
+| Artifact | Schema | Engine command | Notes |
+|----------|--------|----------------|-------|
+| `player_plan.json` | `schemas/player_plan.schema.json` | `team-report` | **Array**, one development plan per roster player run as the carrier of the baseline 4v3 scene under high press: baseline realized rate, top-3 ranked bottlenecks (+1σ tornado), one CLA prescription per bottleneck (same shape as `prescription.schema.json`, `$ref: hpx/prescription`), a weekly `device_schedule` referencing catalog device ids, and the closed-loop projected ΔR / post rate on the primary bottleneck. |
+| `team_report.json` | `schemas/team_report.schema.json` | `team-report` | Squad analytics over those plans: `players` (the same plan array), `best_xi_by_role` (greedy highest-fit-first over a 2-2-1-2-1-2-1 formation, fit = role-weighted capacity μ), `on_ball_vs_off_ball` (ranked creator vs runner scores), `synergy_pairings` (top edges + cooperative affordances they unlock, realize multiplier `1 + 0.25·weight`), `squad_risk_flags` (`tissue_integrity` / `load_tolerance` μ < 45), `training_priorities` (capacities ranked by squad-aggregate +1σ uplift). |
+
+Golden fixtures are generated **from the frozen v1.0.0 fixture roster + scenario** (seed 20260715)
+so the fixture set stays mutually consistent, and are mirrored to `codex/webapp/public/fixtures/`.
+Validator: `contract/validate_fixtures.py` remains frozen at the v1.0.0 checks;
+`engine/tests/validate_fixtures_v11.py` runs those same checks **plus** the v1.1.0 schemas and
+cross-references (regenerate via `engine/tests/gen_team_fixtures.py`).

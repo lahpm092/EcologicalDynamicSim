@@ -1,0 +1,2978 @@
+{
+  "version": "1.1.0",
+  "seed": 20260715,
+  "generated_for_scenario": "scn_4v3_baseline",
+  "players": [
+    {
+      "player_id": "p01",
+      "name": "Nadia Okafor",
+      "role": "AM",
+      "archetype": "perceptor",
+      "baseline_realized_rate": 0.386,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "first_touch",
+          "stage": "realize",
+          "delta_rate": 0.0608,
+          "label": "Execution-limited: first_touch under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "acceleration",
+          "stage": "realize",
+          "delta_rate": 0.0519,
+          "label": "Execution-limited: acceleration under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "cod_agility",
+          "stage": "realize",
+          "delta_rate": 0.0512,
+          "label": "Execution-limited: cod_agility under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p01_first_touch",
+          "player_id": "p01",
+          "bottleneck_label": "Execution-limited: first_touch under high press",
+          "hypothesis": "Raising first_touch will lift realized progression rate in tight lanes under high press by moving the realize stage past its current gate.",
+          "constraints": {
+            "task": [
+              "directional first-touch out of pressure (2-touch)",
+              "receive-on-the-half-turn constraint"
+            ],
+            "environment": [
+              "weighted/variable service under a closing defender",
+              "reduced control zone"
+            ],
+            "individual": [
+              "representative first-touch reps with high-speed video feedback"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "highspeed_cam",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "xsens_mvn",
+              "use": "measure"
+            },
+            {
+              "device_id": "dartfish_hudl",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "first_touch_error_cm",
+            "gesture_timing_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "first_touch",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p01_acceleration",
+          "player_id": "p01",
+          "bottleneck_label": "Execution-limited: acceleration under high press",
+          "hypothesis": "Raising acceleration will lift realized progression rate in tight lanes under high press by moving the realize stage past its current gate.",
+          "constraints": {
+            "task": [
+              "timed third-man run windows"
+            ],
+            "environment": [
+              "larger space to attack"
+            ],
+            "individual": [
+              "resisted-sprint F-V blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "sprint_1080",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "freelap_gates",
+              "use": "measure"
+            },
+            {
+              "device_id": "optojump",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "0-10m_time_s",
+            "fv_profile",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "acceleration",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p01_cod_agility",
+          "player_id": "p01",
+          "bottleneck_label": "Execution-limited: cod_agility under high press",
+          "hypothesis": "Raising cod_agility will lift realized progression rate in tight lanes under high press by moving the realize stage past its current gate.",
+          "constraints": {
+            "task": [
+              "1v1 cut-and-go under a defender"
+            ],
+            "environment": [
+              "tighten pitch to force cuts"
+            ],
+            "individual": [
+              "reactive change-of-direction drills"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "optojump",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "freelap_gates",
+              "use": "measure"
+            },
+            {
+              "device_id": "kinexon",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "505_cod_time_s",
+            "contact_time_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "cod_agility",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "highspeed_cam",
+            "use": "measure_train",
+            "focus_capacity": "first_touch",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "xsens_mvn",
+            "use": "measure",
+            "focus_capacity": "first_touch",
+            "minutes": 15
+          },
+          {
+            "day": "Wed",
+            "device_id": "dartfish_hudl",
+            "use": "measure",
+            "focus_capacity": "first_touch",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "sprint_1080",
+            "use": "measure_train",
+            "focus_capacity": "acceleration",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "freelap_gates",
+            "use": "measure",
+            "focus_capacity": "acceleration",
+            "minutes": 15
+          },
+          {
+            "day": "Mon",
+            "device_id": "optojump",
+            "use": "measure",
+            "focus_capacity": "acceleration",
+            "minutes": 15
+          },
+          {
+            "day": "Tue",
+            "device_id": "kinexon",
+            "use": "measure",
+            "focus_capacity": "cod_agility",
+            "minutes": 15
+          }
+        ]
+      },
+      "projected_delta_realized": 0.04,
+      "projected_realized_rate": 0.426
+    },
+    {
+      "player_id": "p02",
+      "name": "Th\u00e9o Marchand",
+      "role": "W",
+      "archetype": "athlete",
+      "baseline_realized_rate": 0.3,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0314,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.0165,
+          "label": "Perception-limited: mot_tracking under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "anticipation",
+          "stage": "perceive",
+          "delta_rate": 0.0149,
+          "label": "Perception-limited: anticipation under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p02_visual_reaction",
+          "player_id": "p02",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p02_mot_tracking",
+          "player_id": "p02",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p02_anticipation",
+          "player_id": "p02",
+          "bottleneck_label": "Perception-limited: anticipation under high press",
+          "hypothesis": "Raising anticipation will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "occluded-cue recognition drills"
+            ],
+            "environment": [
+              "earlier ball-flight occlusion"
+            ],
+            "individual": [
+              "pattern-recognition VR blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "vr_rezzil",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "eye_tracking",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "vr_decision_quality",
+            "quiet_eye_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "anticipation",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "vr_rezzil",
+            "use": "measure_train",
+            "focus_capacity": "anticipation",
+            "minutes": 30
+          },
+          {
+            "day": "Mon",
+            "device_id": "eye_tracking",
+            "use": "measure",
+            "focus_capacity": "anticipation",
+            "minutes": 15
+          }
+        ]
+      },
+      "projected_delta_realized": 0.044,
+      "projected_realized_rate": 0.344
+    },
+    {
+      "player_id": "p03",
+      "name": "Ren Takahashi",
+      "role": "CM",
+      "archetype": "technician",
+      "baseline_realized_rate": 0.559,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0701,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.0459,
+          "label": "Perception-limited: mot_tracking under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "anticipation",
+          "stage": "perceive",
+          "delta_rate": 0.0363,
+          "label": "Perception-limited: anticipation under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p03_visual_reaction",
+          "player_id": "p03",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p03_mot_tracking",
+          "player_id": "p03",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p03_anticipation",
+          "player_id": "p03",
+          "bottleneck_label": "Perception-limited: anticipation under high press",
+          "hypothesis": "Raising anticipation will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "occluded-cue recognition drills"
+            ],
+            "environment": [
+              "earlier ball-flight occlusion"
+            ],
+            "individual": [
+              "pattern-recognition VR blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "vr_rezzil",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "eye_tracking",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "vr_decision_quality",
+            "quiet_eye_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "anticipation",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "vr_rezzil",
+            "use": "measure_train",
+            "focus_capacity": "anticipation",
+            "minutes": 30
+          },
+          {
+            "day": "Mon",
+            "device_id": "eye_tracking",
+            "use": "measure",
+            "focus_capacity": "anticipation",
+            "minutes": 15
+          }
+        ]
+      },
+      "projected_delta_realized": 0.042,
+      "projected_realized_rate": 0.601
+    },
+    {
+      "player_id": "p04",
+      "name": "Beatriz Alvarez",
+      "role": "CM",
+      "archetype": "engine",
+      "baseline_realized_rate": 0.261,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0211,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.014,
+          "label": "Perception-limited: mot_tracking under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "anticipation",
+          "stage": "perceive",
+          "delta_rate": 0.0108,
+          "label": "Perception-limited: anticipation under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p04_visual_reaction",
+          "player_id": "p04",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p04_mot_tracking",
+          "player_id": "p04",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p04_anticipation",
+          "player_id": "p04",
+          "bottleneck_label": "Perception-limited: anticipation under high press",
+          "hypothesis": "Raising anticipation will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "occluded-cue recognition drills"
+            ],
+            "environment": [
+              "earlier ball-flight occlusion"
+            ],
+            "individual": [
+              "pattern-recognition VR blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "vr_rezzil",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "eye_tracking",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "vr_decision_quality",
+            "quiet_eye_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "anticipation",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "vr_rezzil",
+            "use": "measure_train",
+            "focus_capacity": "anticipation",
+            "minutes": 30
+          },
+          {
+            "day": "Mon",
+            "device_id": "eye_tracking",
+            "use": "measure",
+            "focus_capacity": "anticipation",
+            "minutes": 15
+          }
+        ]
+      },
+      "projected_delta_realized": 0.031,
+      "projected_realized_rate": 0.293
+    },
+    {
+      "player_id": "p05",
+      "name": "Kai Lindqvist",
+      "role": "ST",
+      "archetype": "fragile_elite",
+      "baseline_realized_rate": 0.638,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0534,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.0374,
+          "label": "Perception-limited: mot_tracking under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "anticipation",
+          "stage": "perceive",
+          "delta_rate": 0.0305,
+          "label": "Perception-limited: anticipation under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p05_visual_reaction",
+          "player_id": "p05",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p05_mot_tracking",
+          "player_id": "p05",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p05_anticipation",
+          "player_id": "p05",
+          "bottleneck_label": "Perception-limited: anticipation under high press",
+          "hypothesis": "Raising anticipation will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "occluded-cue recognition drills"
+            ],
+            "environment": [
+              "earlier ball-flight occlusion"
+            ],
+            "individual": [
+              "pattern-recognition VR blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "vr_rezzil",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "eye_tracking",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "vr_decision_quality",
+            "quiet_eye_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "anticipation",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "vr_rezzil",
+            "use": "measure_train",
+            "focus_capacity": "anticipation",
+            "minutes": 30
+          },
+          {
+            "day": "Mon",
+            "device_id": "eye_tracking",
+            "use": "measure",
+            "focus_capacity": "anticipation",
+            "minutes": 15
+          }
+        ]
+      },
+      "projected_delta_realized": 0.011,
+      "projected_realized_rate": 0.649
+    },
+    {
+      "player_id": "p06",
+      "name": "Marco Devlin",
+      "role": "AM",
+      "archetype": "balanced",
+      "baseline_realized_rate": 0.397,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0459,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.0353,
+          "label": "Perception-limited: mot_tracking under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "anticipation",
+          "stage": "perceive",
+          "delta_rate": 0.0263,
+          "label": "Perception-limited: anticipation under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p06_visual_reaction",
+          "player_id": "p06",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p06_mot_tracking",
+          "player_id": "p06",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p06_anticipation",
+          "player_id": "p06",
+          "bottleneck_label": "Perception-limited: anticipation under high press",
+          "hypothesis": "Raising anticipation will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "occluded-cue recognition drills"
+            ],
+            "environment": [
+              "earlier ball-flight occlusion"
+            ],
+            "individual": [
+              "pattern-recognition VR blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "vr_rezzil",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "eye_tracking",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "vr_decision_quality",
+            "quiet_eye_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "anticipation",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "vr_rezzil",
+            "use": "measure_train",
+            "focus_capacity": "anticipation",
+            "minutes": 30
+          },
+          {
+            "day": "Mon",
+            "device_id": "eye_tracking",
+            "use": "measure",
+            "focus_capacity": "anticipation",
+            "minutes": 15
+          }
+        ]
+      },
+      "projected_delta_realized": 0.039,
+      "projected_realized_rate": 0.436
+    },
+    {
+      "player_id": "p07",
+      "name": "Youssef Haddad",
+      "role": "DM",
+      "archetype": "connector",
+      "baseline_realized_rate": 0.448,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0568,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "execution_fidelity",
+          "stage": "realize",
+          "delta_rate": 0.0354,
+          "label": "Execution-limited: execution_fidelity under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "anticipation",
+          "stage": "perceive",
+          "delta_rate": 0.0239,
+          "label": "Perception-limited: anticipation under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p07_visual_reaction",
+          "player_id": "p07",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p07_execution_fidelity",
+          "player_id": "p07",
+          "bottleneck_label": "Execution-limited: execution_fidelity under high press",
+          "hypothesis": "Raising execution_fidelity will lift realized progression rate in tight lanes under high press by moving the realize stage past its current gate.",
+          "constraints": {
+            "task": [
+              "constraint on receiving surface"
+            ],
+            "environment": [
+              "variable service angles"
+            ],
+            "individual": [
+              "representative technical reps"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "xsens_mvn",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "highspeed_cam",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "coordination_variability",
+            "gesture_timing_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "execution_fidelity",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p07_anticipation",
+          "player_id": "p07",
+          "bottleneck_label": "Perception-limited: anticipation under high press",
+          "hypothesis": "Raising anticipation will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "occluded-cue recognition drills"
+            ],
+            "environment": [
+              "earlier ball-flight occlusion"
+            ],
+            "individual": [
+              "pattern-recognition VR blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "vr_rezzil",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "eye_tracking",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "vr_decision_quality",
+            "quiet_eye_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "anticipation",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "xsens_mvn",
+            "use": "measure_train",
+            "focus_capacity": "execution_fidelity",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "highspeed_cam",
+            "use": "measure",
+            "focus_capacity": "execution_fidelity",
+            "minutes": 15
+          },
+          {
+            "day": "Mon",
+            "device_id": "vr_rezzil",
+            "use": "measure_train",
+            "focus_capacity": "anticipation",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "eye_tracking",
+            "use": "measure",
+            "focus_capacity": "anticipation",
+            "minutes": 15
+          }
+        ]
+      },
+      "projected_delta_realized": 0.019,
+      "projected_realized_rate": 0.467
+    },
+    {
+      "player_id": "p08",
+      "name": "Dylan Pierce",
+      "role": "ST",
+      "archetype": "poacher",
+      "baseline_realized_rate": 0.585,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0663,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "anticipation",
+          "stage": "perceive",
+          "delta_rate": 0.0539,
+          "label": "Perception-limited: anticipation under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.0338,
+          "label": "Perception-limited: mot_tracking under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p08_visual_reaction",
+          "player_id": "p08",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p08_anticipation",
+          "player_id": "p08",
+          "bottleneck_label": "Perception-limited: anticipation under high press",
+          "hypothesis": "Raising anticipation will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "occluded-cue recognition drills"
+            ],
+            "environment": [
+              "earlier ball-flight occlusion"
+            ],
+            "individual": [
+              "pattern-recognition VR blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "vr_rezzil",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "eye_tracking",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "vr_decision_quality",
+            "quiet_eye_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "anticipation",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p08_mot_tracking",
+          "player_id": "p08",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "vr_rezzil",
+            "use": "measure_train",
+            "focus_capacity": "anticipation",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "eye_tracking",
+            "use": "measure",
+            "focus_capacity": "anticipation",
+            "minutes": 15
+          },
+          {
+            "day": "Mon",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          }
+        ]
+      },
+      "projected_delta_realized": 0.01,
+      "projected_realized_rate": 0.595
+    },
+    {
+      "player_id": "p09",
+      "name": "Ana Sokolova",
+      "role": "FB",
+      "archetype": "athlete",
+      "baseline_realized_rate": 0.355,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0395,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "anticipation",
+          "stage": "perceive",
+          "delta_rate": 0.0194,
+          "label": "Perception-limited: anticipation under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.0178,
+          "label": "Perception-limited: mot_tracking under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p09_visual_reaction",
+          "player_id": "p09",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p09_anticipation",
+          "player_id": "p09",
+          "bottleneck_label": "Perception-limited: anticipation under high press",
+          "hypothesis": "Raising anticipation will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "occluded-cue recognition drills"
+            ],
+            "environment": [
+              "earlier ball-flight occlusion"
+            ],
+            "individual": [
+              "pattern-recognition VR blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "vr_rezzil",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "eye_tracking",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "vr_decision_quality",
+            "quiet_eye_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "anticipation",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p09_mot_tracking",
+          "player_id": "p09",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "vr_rezzil",
+            "use": "measure_train",
+            "focus_capacity": "anticipation",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "eye_tracking",
+            "use": "measure",
+            "focus_capacity": "anticipation",
+            "minutes": 15
+          },
+          {
+            "day": "Mon",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          }
+        ]
+      },
+      "projected_delta_realized": 0.055,
+      "projected_realized_rate": 0.41
+    },
+    {
+      "player_id": "p10",
+      "name": "Ibrahim Ndiaye",
+      "role": "W",
+      "archetype": "technician",
+      "baseline_realized_rate": 0.533,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0629,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.0373,
+          "label": "Perception-limited: mot_tracking under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "anticipation",
+          "stage": "perceive",
+          "delta_rate": 0.0311,
+          "label": "Perception-limited: anticipation under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p10_visual_reaction",
+          "player_id": "p10",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p10_mot_tracking",
+          "player_id": "p10",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p10_anticipation",
+          "player_id": "p10",
+          "bottleneck_label": "Perception-limited: anticipation under high press",
+          "hypothesis": "Raising anticipation will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "occluded-cue recognition drills"
+            ],
+            "environment": [
+              "earlier ball-flight occlusion"
+            ],
+            "individual": [
+              "pattern-recognition VR blocks"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "vr_rezzil",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "eye_tracking",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "vr_decision_quality",
+            "quiet_eye_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "anticipation",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "vr_rezzil",
+            "use": "measure_train",
+            "focus_capacity": "anticipation",
+            "minutes": 30
+          },
+          {
+            "day": "Mon",
+            "device_id": "eye_tracking",
+            "use": "measure",
+            "focus_capacity": "anticipation",
+            "minutes": 15
+          }
+        ]
+      },
+      "projected_delta_realized": 0.026,
+      "projected_realized_rate": 0.558
+    },
+    {
+      "player_id": "p11",
+      "name": "Lucas Moretti",
+      "role": "CM",
+      "archetype": "perceptor",
+      "baseline_realized_rate": 0.364,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "execution_fidelity",
+          "stage": "realize",
+          "delta_rate": 0.0436,
+          "label": "Execution-limited: execution_fidelity under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0312,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.021,
+          "label": "Perception-limited: mot_tracking under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p11_execution_fidelity",
+          "player_id": "p11",
+          "bottleneck_label": "Execution-limited: execution_fidelity under high press",
+          "hypothesis": "Raising execution_fidelity will lift realized progression rate in tight lanes under high press by moving the realize stage past its current gate.",
+          "constraints": {
+            "task": [
+              "constraint on receiving surface"
+            ],
+            "environment": [
+              "variable service angles"
+            ],
+            "individual": [
+              "representative technical reps"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "xsens_mvn",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "highspeed_cam",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "coordination_variability",
+            "gesture_timing_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "execution_fidelity",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p11_visual_reaction",
+          "player_id": "p11",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p11_mot_tracking",
+          "player_id": "p11",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "xsens_mvn",
+            "use": "measure_train",
+            "focus_capacity": "execution_fidelity",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "highspeed_cam",
+            "use": "measure",
+            "focus_capacity": "execution_fidelity",
+            "minutes": 15
+          },
+          {
+            "day": "Wed",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Thu",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Mon",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          }
+        ]
+      },
+      "projected_delta_realized": 0.081,
+      "projected_realized_rate": 0.445
+    },
+    {
+      "player_id": "p12",
+      "name": "Sofia Reyes",
+      "role": "CB",
+      "archetype": "balanced",
+      "baseline_realized_rate": 0.426,
+      "ranked_bottlenecks": [
+        {
+          "rank": 1,
+          "capacity": "visual_reaction",
+          "stage": "perceive",
+          "delta_rate": 0.0433,
+          "label": "Perception-limited: visual_reaction under high press"
+        },
+        {
+          "rank": 2,
+          "capacity": "mot_tracking",
+          "stage": "perceive",
+          "delta_rate": 0.03,
+          "label": "Perception-limited: mot_tracking under high press"
+        },
+        {
+          "rank": 3,
+          "capacity": "execution_fidelity",
+          "stage": "realize",
+          "delta_rate": 0.028,
+          "label": "Execution-limited: execution_fidelity under high press"
+        }
+      ],
+      "prescriptions": [
+        {
+          "id": "rx_p12_visual_reaction",
+          "player_id": "p12",
+          "bottleneck_label": "Perception-limited: visual_reaction under high press",
+          "hypothesis": "Raising visual_reaction will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "2-touch limit to compress decision time",
+              "reactive pass cue on light trigger"
+            ],
+            "environment": [
+              "reduce feed window (faster service)",
+              "add 1 peripheral distractor light"
+            ],
+            "individual": [
+              "scan-before-receive cue",
+              "strobe overload blocks (senaptec_strobe)"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "blazepod",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "dynavision_d2",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "senaptec_visuomotor_rt_ms",
+            "dynavision_hits_min",
+            "blazepod_avg_rt_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "visual_reaction",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p12_mot_tracking",
+          "player_id": "p12",
+          "bottleneck_label": "Perception-limited: mot_tracking under high press",
+          "hypothesis": "Raising mot_tracking will lift realized progression rate in tight lanes under high press by moving the perceive stage past its current gate.",
+          "constraints": {
+            "task": [
+              "track 2 runners while receiving"
+            ],
+            "environment": [
+              "increase moving distractors"
+            ],
+            "individual": [
+              "progressive 3D-MOT load"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "neurotracker",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "senaptec_station",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "neurotracker_3dmot_threshold",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "mot_tracking",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        },
+        {
+          "id": "rx_p12_execution_fidelity",
+          "player_id": "p12",
+          "bottleneck_label": "Execution-limited: execution_fidelity under high press",
+          "hypothesis": "Raising execution_fidelity will lift realized progression rate in tight lanes under high press by moving the realize stage past its current gate.",
+          "constraints": {
+            "task": [
+              "constraint on receiving surface"
+            ],
+            "environment": [
+              "variable service angles"
+            ],
+            "individual": [
+              "representative technical reps"
+            ]
+          },
+          "devices": [
+            {
+              "device_id": "xsens_mvn",
+              "use": "measure_train"
+            },
+            {
+              "device_id": "highspeed_cam",
+              "use": "measure"
+            }
+          ],
+          "tests": [
+            "coordination_variability",
+            "gesture_timing_ms",
+            "sim_realized_rate"
+          ],
+          "expected_adaptation": {
+            "capacity": "execution_fidelity",
+            "delta_mu": 12.0,
+            "weeks": 6,
+            "responder_rate": 0.8
+          },
+          "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+        }
+      ],
+      "device_schedule": {
+        "weeks": 6,
+        "sessions_per_week": 5,
+        "blocks": [
+          {
+            "day": "Mon",
+            "device_id": "blazepod",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Tue",
+            "device_id": "dynavision_d2",
+            "use": "measure_train",
+            "focus_capacity": "visual_reaction",
+            "minutes": 30
+          },
+          {
+            "day": "Wed",
+            "device_id": "senaptec_station",
+            "use": "measure",
+            "focus_capacity": "visual_reaction",
+            "minutes": 15
+          },
+          {
+            "day": "Thu",
+            "device_id": "neurotracker",
+            "use": "measure_train",
+            "focus_capacity": "mot_tracking",
+            "minutes": 30
+          },
+          {
+            "day": "Fri",
+            "device_id": "xsens_mvn",
+            "use": "measure_train",
+            "focus_capacity": "execution_fidelity",
+            "minutes": 30
+          },
+          {
+            "day": "Mon",
+            "device_id": "highspeed_cam",
+            "use": "measure",
+            "focus_capacity": "execution_fidelity",
+            "minutes": 15
+          }
+        ]
+      },
+      "projected_delta_realized": 0.014,
+      "projected_realized_rate": 0.44
+    }
+  ],
+  "best_xi_by_role": {
+    "assignments": [
+      {
+        "role": "CB",
+        "player_id": "p12",
+        "name": "Sofia Reyes",
+        "fit": 55.7
+      },
+      {
+        "role": "CB",
+        "player_id": "p11",
+        "name": "Lucas Moretti",
+        "fit": 55.0
+      },
+      {
+        "role": "FB",
+        "player_id": "p02",
+        "name": "Th\u00e9o Marchand",
+        "fit": 61.0
+      },
+      {
+        "role": "FB",
+        "player_id": "p04",
+        "name": "Beatriz Alvarez",
+        "fit": 60.5
+      },
+      {
+        "role": "DM",
+        "player_id": "p01",
+        "name": "Nadia Okafor",
+        "fit": 59.5
+      },
+      {
+        "role": "CM",
+        "player_id": "p03",
+        "name": "Ren Takahashi",
+        "fit": 60.0
+      },
+      {
+        "role": "CM",
+        "player_id": "p07",
+        "name": "Youssef Haddad",
+        "fit": 59.9
+      },
+      {
+        "role": "AM",
+        "player_id": "p05",
+        "name": "Kai Lindqvist",
+        "fit": 65.0
+      },
+      {
+        "role": "W",
+        "player_id": "p08",
+        "name": "Dylan Pierce",
+        "fit": 63.9
+      },
+      {
+        "role": "W",
+        "player_id": "p09",
+        "name": "Ana Sokolova",
+        "fit": 63.5
+      },
+      {
+        "role": "ST",
+        "player_id": "p10",
+        "name": "Ibrahim Ndiaye",
+        "fit": 58.8
+      }
+    ],
+    "bench": [
+      {
+        "player_id": "p06",
+        "name": "Marco Devlin"
+      }
+    ]
+  },
+  "on_ball_vs_off_ball": {
+    "creators": [
+      {
+        "player_id": "p05",
+        "name": "Kai Lindqvist",
+        "score": 65.1
+      },
+      {
+        "player_id": "p03",
+        "name": "Ren Takahashi",
+        "score": 63.9
+      },
+      {
+        "player_id": "p10",
+        "name": "Ibrahim Ndiaye",
+        "score": 62.3
+      },
+      {
+        "player_id": "p07",
+        "name": "Youssef Haddad",
+        "score": 62.2
+      },
+      {
+        "player_id": "p11",
+        "name": "Lucas Moretti",
+        "score": 61.0
+      },
+      {
+        "player_id": "p01",
+        "name": "Nadia Okafor",
+        "score": 60.3
+      },
+      {
+        "player_id": "p08",
+        "name": "Dylan Pierce",
+        "score": 58.1
+      },
+      {
+        "player_id": "p06",
+        "name": "Marco Devlin",
+        "score": 55.3
+      },
+      {
+        "player_id": "p12",
+        "name": "Sofia Reyes",
+        "score": 54.0
+      },
+      {
+        "player_id": "p09",
+        "name": "Ana Sokolova",
+        "score": 50.5
+      },
+      {
+        "player_id": "p04",
+        "name": "Beatriz Alvarez",
+        "score": 49.4
+      },
+      {
+        "player_id": "p02",
+        "name": "Th\u00e9o Marchand",
+        "score": 48.4
+      }
+    ],
+    "runners": [
+      {
+        "player_id": "p02",
+        "name": "Th\u00e9o Marchand",
+        "score": 64.3
+      },
+      {
+        "player_id": "p08",
+        "name": "Dylan Pierce",
+        "score": 63.4
+      },
+      {
+        "player_id": "p09",
+        "name": "Ana Sokolova",
+        "score": 62.9
+      },
+      {
+        "player_id": "p04",
+        "name": "Beatriz Alvarez",
+        "score": 60.0
+      },
+      {
+        "player_id": "p05",
+        "name": "Kai Lindqvist",
+        "score": 59.4
+      },
+      {
+        "player_id": "p12",
+        "name": "Sofia Reyes",
+        "score": 54.6
+      },
+      {
+        "player_id": "p06",
+        "name": "Marco Devlin",
+        "score": 53.6
+      },
+      {
+        "player_id": "p07",
+        "name": "Youssef Haddad",
+        "score": 52.5
+      },
+      {
+        "player_id": "p01",
+        "name": "Nadia Okafor",
+        "score": 51.2
+      },
+      {
+        "player_id": "p10",
+        "name": "Ibrahim Ndiaye",
+        "score": 50.3
+      },
+      {
+        "player_id": "p11",
+        "name": "Lucas Moretti",
+        "score": 49.5
+      },
+      {
+        "player_id": "p03",
+        "name": "Ren Takahashi",
+        "score": 47.6
+      }
+    ]
+  },
+  "synergy_pairings": [
+    {
+      "a": "p01",
+      "b": "p05",
+      "a_name": "Nadia Okafor",
+      "b_name": "Kai Lindqvist",
+      "weight": 0.794,
+      "realize_multiplier": 1.199,
+      "unlocks": [
+        "through_ball_timing_run",
+        "give_and_go",
+        "third_man_run"
+      ]
+    },
+    {
+      "a": "p07",
+      "b": "p01",
+      "a_name": "Youssef Haddad",
+      "b_name": "Nadia Okafor",
+      "weight": 0.767,
+      "realize_multiplier": 1.192,
+      "unlocks": [
+        "through_ball_timing_run",
+        "give_and_go",
+        "third_man_run"
+      ]
+    },
+    {
+      "a": "p07",
+      "b": "p03",
+      "a_name": "Youssef Haddad",
+      "b_name": "Ren Takahashi",
+      "weight": 0.737,
+      "realize_multiplier": 1.184,
+      "unlocks": [
+        "give_and_go",
+        "through_ball_timing_run",
+        "third_man_run"
+      ]
+    },
+    {
+      "a": "p01",
+      "b": "p08",
+      "a_name": "Nadia Okafor",
+      "b_name": "Dylan Pierce",
+      "weight": 0.72,
+      "realize_multiplier": 1.18,
+      "unlocks": [
+        "through_ball_timing_run",
+        "give_and_go",
+        "third_man_run"
+      ]
+    },
+    {
+      "a": "p03",
+      "b": "p04",
+      "a_name": "Ren Takahashi",
+      "b_name": "Beatriz Alvarez",
+      "weight": 0.697,
+      "realize_multiplier": 1.174,
+      "unlocks": [
+        "give_and_go",
+        "through_ball_timing_run",
+        "third_man_run"
+      ]
+    }
+  ],
+  "squad_risk_flags": [
+    {
+      "player_id": "p05",
+      "name": "Kai Lindqvist",
+      "capacity": "tissue_integrity",
+      "mu": 17.4,
+      "note": "tissue_integrity mu 17.4 < 45: tissue-flag risk under high load; cap acute:chronic spikes and monitor."
+    },
+    {
+      "player_id": "p05",
+      "name": "Kai Lindqvist",
+      "capacity": "load_tolerance",
+      "mu": 18.7,
+      "note": "load_tolerance mu 18.7 < 45: tissue-flag risk under high load; cap acute:chronic spikes and monitor."
+    }
+  ],
+  "training_priorities": [
+    {
+      "capacity": "visual_reaction",
+      "stage": "perceive",
+      "aggregate_delta": 0.548,
+      "top_players": [
+        {
+          "player_id": "p03",
+          "delta_rate": 0.0701
+        },
+        {
+          "player_id": "p08",
+          "delta_rate": 0.0663
+        },
+        {
+          "player_id": "p10",
+          "delta_rate": 0.0629
+        }
+      ]
+    },
+    {
+      "capacity": "mot_tracking",
+      "stage": "perceive",
+      "aggregate_delta": 0.3273,
+      "top_players": [
+        {
+          "player_id": "p03",
+          "delta_rate": 0.0459
+        },
+        {
+          "player_id": "p05",
+          "delta_rate": 0.0374
+        },
+        {
+          "player_id": "p10",
+          "delta_rate": 0.0373
+        }
+      ]
+    },
+    {
+      "capacity": "anticipation",
+      "stage": "perceive",
+      "aggregate_delta": 0.2762,
+      "top_players": [
+        {
+          "player_id": "p08",
+          "delta_rate": 0.0539
+        },
+        {
+          "player_id": "p03",
+          "delta_rate": 0.0363
+        },
+        {
+          "player_id": "p10",
+          "delta_rate": 0.0311
+        }
+      ]
+    },
+    {
+      "capacity": "execution_fidelity",
+      "stage": "realize",
+      "aggregate_delta": 0.2499,
+      "top_players": [
+        {
+          "player_id": "p01",
+          "delta_rate": 0.0438
+        },
+        {
+          "player_id": "p11",
+          "delta_rate": 0.0436
+        },
+        {
+          "player_id": "p07",
+          "delta_rate": 0.0354
+        }
+      ]
+    },
+    {
+      "capacity": "scan_frequency",
+      "stage": "perceive",
+      "aggregate_delta": 0.197,
+      "top_players": [
+        {
+          "player_id": "p08",
+          "delta_rate": 0.0275
+        },
+        {
+          "player_id": "p03",
+          "delta_rate": 0.0258
+        },
+        {
+          "player_id": "p07",
+          "delta_rate": 0.0215
+        }
+      ]
+    },
+    {
+      "capacity": "first_touch",
+      "stage": "realize",
+      "aggregate_delta": 0.142,
+      "top_players": [
+        {
+          "player_id": "p01",
+          "delta_rate": 0.0608
+        },
+        {
+          "player_id": "p11",
+          "delta_rate": 0.0155
+        },
+        {
+          "player_id": "p07",
+          "delta_rate": 0.0129
+        }
+      ]
+    },
+    {
+      "capacity": "acceleration",
+      "stage": "realize",
+      "aggregate_delta": 0.0985,
+      "top_players": [
+        {
+          "player_id": "p01",
+          "delta_rate": 0.0519
+        },
+        {
+          "player_id": "p06",
+          "delta_rate": 0.0171
+        },
+        {
+          "player_id": "p08",
+          "delta_rate": 0.0143
+        }
+      ]
+    },
+    {
+      "capacity": "max_force",
+      "stage": "realize",
+      "aggregate_delta": 0.0885,
+      "top_players": [
+        {
+          "player_id": "p01",
+          "delta_rate": 0.0193
+        },
+        {
+          "player_id": "p11",
+          "delta_rate": 0.0163
+        },
+        {
+          "player_id": "p07",
+          "delta_rate": 0.0112
+        }
+      ]
+    },
+    {
+      "capacity": "cod_agility",
+      "stage": "realize",
+      "aggregate_delta": 0.073,
+      "top_players": [
+        {
+          "player_id": "p01",
+          "delta_rate": 0.0512
+        },
+        {
+          "player_id": "p06",
+          "delta_rate": 0.0155
+        },
+        {
+          "player_id": "p04",
+          "delta_rate": 0.0027
+        }
+      ]
+    },
+    {
+      "capacity": "power_rsi",
+      "stage": "realize",
+      "aggregate_delta": 0.0517,
+      "top_players": [
+        {
+          "player_id": "p11",
+          "delta_rate": 0.0111
+        },
+        {
+          "player_id": "p01",
+          "delta_rate": 0.0104
+        },
+        {
+          "player_id": "p07",
+          "delta_rate": 0.0067
+        }
+      ]
+    }
+  ]
+}

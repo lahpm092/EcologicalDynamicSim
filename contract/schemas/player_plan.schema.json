@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/player_plan",
+  "title": "PlayerPlan",
+  "description": "v1.1.0 (additive) — individualized development plans: the full pipeline (MC -> bottleneck -> CLA -> closed loop) run for each roster player as the carrier of the baseline scenario. Array of one plan per roster player.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["player_id", "name", "role", "archetype", "baseline_realized_rate", "ranked_bottlenecks", "prescriptions", "device_schedule", "projected_delta_realized", "projected_realized_rate"],
+    "additionalProperties": false,
+    "properties": {
+      "player_id": { "type": "string" },
+      "name": { "type": "string" },
+      "role": { "type": "string", "enum": ["ST", "AM", "W", "CM", "DM", "FB", "CB"] },
+      "archetype": { "type": "string", "enum": ["perceptor", "athlete", "technician", "engine", "fragile_elite", "balanced", "connector", "poacher"] },
+      "baseline_realized_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "MC realized (progress) rate under high press with this player in the carrier slot" },
+      "ranked_bottlenecks": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "description": "top +1 sigma capacity-sensitivity entries (tornado), rank 1 = primary bottleneck",
+        "items": {
+          "type": "object",
+          "required": ["rank", "capacity", "stage", "delta_rate", "label"],
+          "additionalProperties": false,
+          "properties": {
+            "rank": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "capacity": { "type": "string" },
+            "stage": { "type": "string", "enum": ["perceive", "select", "realize"] },
+            "delta_rate": { "type": "number", "description": "change in realized rate for +1 sigma on this capacity" },
+            "label": { "type": "string" }
+          }
+        }
+      },
+      "prescriptions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "description": "one CLA prescription per ranked bottleneck (same shape as prescription.schema.json)",
+        "items": { "$ref": "hpx/prescription" }
+      },
+      "device_schedule": {
+        "type": "object",
+        "required": ["weeks", "sessions_per_week", "blocks"],
+        "additionalProperties": false,
+        "properties": {
+          "weeks": { "type": "integer", "minimum": 1 },
+          "sessions_per_week": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "description": "weekly block: one slot per unique catalog device across the ranked prescriptions",
+            "items": {
+              "type": "object",
+              "required": ["day", "device_id", "use", "focus_capacity", "minutes"],
+              "additionalProperties": false,
+              "properties": {
+                "day": { "type": "string", "enum": ["Mon", "Tue", "Wed", "Thu", "Fri"] },
+                "device_id": { "type": "string", "description": "must exist in device_catalog" },
+                "use": { "type": "string", "enum": ["measure", "train", "measure_train"] },
+                "focus_capacity": { "type": "string" },
+                "minutes": { "type": "integer", "minimum": 5 }
+              }
+            }
+          }
+        }
+      },
+      "projected_delta_realized": { "type": "number", "minimum": -1, "maximum": 1, "description": "closed-loop delta on the rank-1 bottleneck (post - baseline)" },
+      "projected_realized_rate": { "type": "number", "minimum": 0, "maximum": 1 }
+    }
+  }
+}

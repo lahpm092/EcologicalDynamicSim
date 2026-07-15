@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/team_report",
+  "title": "TeamReport",
+  "description": "v1.1.0 (additive) — whole-squad analytics built from every player's development plan: best XI by role fit, on-ball vs off-ball ranking, synergy pairings, squad risk flags, and squad-wide training priorities.",
+  "type": "object",
+  "required": ["version", "seed", "generated_for_scenario", "players", "best_xi_by_role", "on_ball_vs_off_ball", "synergy_pairings", "squad_risk_flags", "training_priorities"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string" },
+    "seed": { "type": "integer" },
+    "generated_for_scenario": { "type": "string", "description": "scenario id the plans were evaluated in" },
+    "players": { "$ref": "hpx/player_plan" },
+    "best_xi_by_role": {
+      "type": "object",
+      "required": ["assignments", "bench"],
+      "additionalProperties": false,
+      "properties": {
+        "assignments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 11,
+          "description": "greedy highest-fit-first assignment to the 2-2-1-2-1-2-1 formation",
+          "items": {
+            "type": "object",
+            "required": ["role", "player_id", "name", "fit"],
+            "additionalProperties": false,
+            "properties": {
+              "role": { "type": "string", "enum": ["ST", "AM", "W", "CM", "DM", "FB", "CB"] },
+              "player_id": { "type": "string" },
+              "name": { "type": "string" },
+              "fit": { "type": "number", "minimum": 0, "maximum": 100, "description": "role-weighted capacity mu (0-100)" }
+            }
+          }
+        },
+        "bench": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["player_id", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "player_id": { "type": "string" },
+              "name": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "on_ball_vs_off_ball": {
+      "type": "object",
+      "required": ["creators", "runners"],
+      "additionalProperties": false,
+      "properties": {
+        "creators": {
+          "type": "array",
+          "description": "ranked on-ball (creator) scores, descending",
+          "items": {
+            "type": "object",
+            "required": ["player_id", "name", "score"],
+            "additionalProperties": false,
+            "properties": {
+              "player_id": { "type": "string" },
+              "name": { "type": "string" },
+              "score": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          }
+        },
+        "runners": {
+          "type": "array",
+          "description": "ranked off-ball (runner) scores, descending",
+          "items": {
+            "type": "object",
+            "required": ["player_id", "name", "score"],
+            "additionalProperties": false,
+            "properties": {
+              "player_id": { "type": "string" },
+              "name": { "type": "string" },
+              "score": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          }
+        }
+      }
+    },
+    "synergy_pairings": {
+      "type": "array",
+      "description": "top synergy edges + the cooperative affordances they unlock (ranked by pair motor fit)",
+      "items": {
+        "type": "object",
+        "required": ["a", "b", "a_name", "b_name", "weight", "realize_multiplier", "unlocks"],
+        "additionalProperties": false,
+        "properties": {
+          "a": { "type": "string" },
+          "b": { "type": "string" },
+          "a_name": { "type": "string" },
+          "b_name": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "realize_multiplier": { "type": "number", "minimum": 1, "description": "Exec_eff synergy multiplier 1 + 0.25*weight" },
+          "unlocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "enum": ["through_ball_timing_run", "third_man_run", "give_and_go"] }
+          }
+        }
+      }
+    },
+    "squad_risk_flags": {
+      "type": "array",
+      "description": "players whose tissue_integrity / load_tolerance mu sits below the tissue-flag threshold",
+      "items": {
+        "type": "object",
+        "required": ["player_id", "name", "capacity", "mu", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "player_id": { "type": "string" },
+          "name": { "type": "string" },
+          "capacity": { "type": "string", "enum": ["tissue_integrity", "load_tolerance"] },
+          "mu": { "type": "number", "minimum": 0, "maximum": 100 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "training_priorities": {
+      "type": "array",
+      "minItems": 1,
+      "description": "which capacity to train across the squad, sorted by aggregate +1 sigma uplift in realized rate",
+      "items": {
+        "type": "object",
+        "required": ["capacity", "stage", "aggregate_delta", "top_players"],
+        "additionalProperties": false,
+        "properties": {
+          "capacity": { "type": "string" },
+          "stage": { "type": "string", "enum": ["perceive", "select", "realize"] },
+          "aggregate_delta": { "type": "number", "description": "sum of per-player +1 sigma delta_rate for this capacity" },
+          "top_players": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["player_id", "delta_rate"],
+              "additionalProperties": false,
+              "properties": {
+                "player_id": { "type": "string" },
+                "delta_rate": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
