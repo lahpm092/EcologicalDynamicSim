@@ -79,7 +79,13 @@ def cmd_team_report(seed, out):
 
 
 def cmd_all(seed, out):
-    return pipeline.run_all(seed)
+    objs = pipeline.run_all(seed)
+    closed, bn = objs["closed_loop_result"], objs["bottleneck"]
+    r0, r1 = closed["baseline"]["realized_rate"], closed["post"]["realized_rate"]
+    print(f"R0 -> R1  ΔR={closed['delta_realized']:+.3f}  ({r0:.3f} -> {r1:.3f})  "
+          f"target={bn['primary_capacity']} resolved={closed['resolved']}")
+    print("(run `team-report` for per-player development plans + squad analytics)")
+    return objs
 
 
 COMMANDS = {
