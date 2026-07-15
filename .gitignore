@@ -16,3 +16,4 @@ codex/webapp/public/fixtures/   # synced from contract/ via `npm run sync:fixtur
 .DS_Store
 .idea/
 .vscode/
+*.tsbuildinfo
