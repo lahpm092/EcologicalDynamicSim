@@ -315,6 +315,12 @@
 .cycle-node--active::after { position: absolute; top: 4px; right: 8px; width: 7px; height: 7px; background: var(--gold); content: ""; transform: rotate(45deg); }
 .cycle-map__path { position: relative; width: calc(100% - 15px); height: 1px; background: var(--border-strong); }
 .cycle-map__path i { position: absolute; top: -3px; right: 0; width: 6px; height: 6px; border-top: 1px solid var(--border-strong); border-right: 1px solid var(--border-strong); transform: rotate(45deg); }
+:root[data-theme="dark"] .cycle-node:not(.cycle-node--active) strong,
+:root[data-theme="dark"] .cycle-node small,
+:root[data-theme="dark"] .delta-hero__range > span,
+:root[data-theme="dark"] .before-after__arrow small {
+  color: color-mix(in srgb, var(--ink-soft) 82%, var(--ink-faint));
+}
 .closed-loop-screen--running .cycle-map__path::after { position: absolute; top: -2px; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); content: ""; animation: path-run 700ms linear infinite; }
 @keyframes path-run { to { left: 100%; } }
 .delta-hero { position: relative; display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; min-height: 190px; padding: 28px 34px 43px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--gold) 64%, var(--border)); background: linear-gradient(115deg, color-mix(in srgb, var(--panel) 88%, var(--gold)), var(--panel)); box-shadow: var(--shadow); }

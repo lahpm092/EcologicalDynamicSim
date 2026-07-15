@@ -240,6 +240,8 @@ export function ScenarioStudio() {
           <label className="scenario-control">
             <span><b>Press intensity</b><output>{Math.round(constraints.press_intensity * 100)}%</output></span>
             <input
+              id="press-intensity"
+              name="press_intensity"
               type="range"
               min="0"
               max="1"
@@ -255,6 +257,8 @@ export function ScenarioStudio() {
             <label>
               <span>Length <output>{constraints.pitch_length.toFixed(0)} m</output></span>
               <input
+                id="pitch-length"
+                name="pitch_length"
                 type="range"
                 min="20"
                 max="60"
@@ -266,6 +270,8 @@ export function ScenarioStudio() {
             <label>
               <span>Width <output>{constraints.pitch_width.toFixed(0)} m</output></span>
               <input
+                id="pitch-width"
+                name="pitch_width"
                 type="range"
                 min="20"
                 max="68"
@@ -279,6 +285,8 @@ export function ScenarioStudio() {
           <label className="scenario-control">
             <span><b>Numeric relation</b><output>{constraints.numeric_relation}</output></span>
             <select
+              id="numeric-relation"
+              name="numeric_relation"
               value={constraints.numeric_relation}
               onChange={(event) => setConstraint("numeric_relation", event.currentTarget.value as Constraints["numeric_relation"])}
             >
@@ -290,6 +298,8 @@ export function ScenarioStudio() {
           <label className="scenario-control">
             <span><b>Target rule</b></span>
             <select
+              id="target-rule"
+              name="target_rule"
               value={constraints.target_rule}
               onChange={(event) => setConstraint("target_rule", event.currentTarget.value as Constraints["target_rule"])}
             >
@@ -301,6 +311,8 @@ export function ScenarioStudio() {
           <label className="scenario-control">
             <span><b>Pre-load fatigue</b><output>{Math.round(constraints.fatigue_precondition * 100)}%</output></span>
             <input
+              id="fatigue-precondition"
+              name="fatigue_precondition"
               type="range"
               min="0"
               max="1"
@@ -314,6 +326,8 @@ export function ScenarioStudio() {
           <label className="scenario-control">
             <span><b>Ball speed</b><output>{constraints.ball_speed.toFixed(0)} m/s</output></span>
             <input
+              id="ball-speed"
+              name="ball_speed"
               type="range"
               min="8"
               max="28"
