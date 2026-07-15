@@ -1,0 +1,579 @@
+<style>
+  :root{
+    --bg:#efe6d6; --bg2:#e7dac4; --panel:#f5eee1; --panel2:#eadcc5; --border:#d8c6a8;
+    --ink:#2e2416; --ink-soft:#6b583e; --ink-faint:#9a876b;
+    --terracotta:#b4552d; --petrol:#2c5a5a; --gold:#c08a2d; --indigo:#3d3a5c;
+    --green:#5c7a3a; --yellow:#c0912f; --red:#a63e28;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#241c13; --bg2:#2e2418; --panel:#33281a; --panel2:#3c2f1e; --border:#4a3b27;
+    --ink:#f1e7d5; --ink-soft:#c9b896; --ink-faint:#8a7758;
+    --terracotta:#d46b4e; --petrol:#6fa3a3; --gold:#e0b454;
+    --green:#8fb05c; --yellow:#e0b454; --red:#d46b4e;
+  }}
+  :root[data-theme="light"]{
+    --bg:#efe6d6; --bg2:#e7dac4; --panel:#f5eee1; --panel2:#eadcc5; --border:#d8c6a8;
+    --ink:#2e2416; --ink-soft:#6b583e; --ink-faint:#9a876b;
+    --terracotta:#b4552d; --petrol:#2c5a5a; --gold:#c08a2d;
+    --green:#5c7a3a; --yellow:#c0912f; --red:#a63e28;
+  }
+  :root[data-theme="dark"]{
+    --bg:#241c13; --bg2:#2e2418; --panel:#33281a; --panel2:#3c2f1e; --border:#4a3b27;
+    --ink:#f1e7d5; --ink-soft:#c9b896; --ink-faint:#8a7758;
+    --terracotta:#d46b4e; --petrol:#6fa3a3; --gold:#e0b454;
+    --green:#8fb05c; --yellow:#e0b454; --red:#d46b4e;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+       font-variant-numeric:tabular-nums;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  #backdrop{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+  h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-0.012em;text-wrap:balance;}
+  h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin:0 0 .2em;}
+  h3{font-size:1.2rem;margin:0 0 .4em;}
+  .eyebrow{font-family:var(--sans);text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;
+           font-weight:600;color:var(--terracotta);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  section{padding:74px 0;border-top:1px solid var(--border);}
+  section:first-of-type{border-top:none;}
+  .lead{font-size:1.12rem;color:var(--ink-soft);max-width:64ch;}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;
+         box-shadow:0 6px 22px rgba(74,59,39,.12);padding:22px;}
+  @media (prefers-color-scheme:dark){.panel{box-shadow:0 8px 26px rgba(0,0,0,.4);}}
+  .grid{display:grid;gap:16px;}
+  .muted{color:var(--ink-soft);} .faint{color:var(--ink-faint);}
+  .mono-num{font-variant-numeric:tabular-nums;}
+  /* top bar */
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(7px);
+         background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border);}
+  .bar{display:flex;align-items:center;gap:14px;height:56px;}
+  .brand{font-family:var(--serif);font-size:1.05rem;font-weight:600;}
+  .brand b{color:var(--terracotta);}
+  .bar .sp{flex:1;}
+  .navlink{font-size:.82rem;color:var(--ink-soft);text-decoration:none;padding:6px 4px;cursor:pointer;
+           background:none;border:none;font-family:var(--sans);}
+  .navlink:hover{color:var(--ink);}
+  .tbtn{border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:20px;
+        padding:6px 12px;font-size:.78rem;cursor:pointer;}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:88px 0 64px;}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,3.9rem);line-height:1.02;margin:.15em 0 .35em;}
+  .hero .k{color:var(--gold);}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .chip{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px 13px;}
+  .chip .v{font-family:var(--serif);font-size:1.5rem;font-weight:600;display:block;line-height:1;}
+  .chip .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-faint);margin-top:5px;}
+  #emblem{width:100%;height:auto;display:block;}
+  /* stat tiles */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;}
+  .tile{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px 16px;}
+  .tile .v{font-family:var(--serif);font-size:1.9rem;font-weight:600;line-height:1;}
+  .tile .l{font-size:.72rem;color:var(--ink-soft);margin-top:7px;}
+  /* players */
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
+  .pcard{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;
+         cursor:pointer;transition:transform .18s ease,border-color .18s ease;text-align:center;}
+  .pcard:hover{transform:translateY(-3px);border-color:var(--terracotta);}
+  .pcard.active{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 40%,transparent);}
+  .pcard .nm{font-family:var(--serif);font-weight:600;font-size:.98rem;margin-top:6px;}
+  .pcard .rl{font-size:.72rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em;}
+  .arch{display:inline-block;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;
+        color:var(--petrol);border:1px solid var(--border);border-radius:20px;padding:2px 8px;margin-top:6px;}
+  .feature{display:grid;grid-template-columns:320px 1fr;gap:26px;align-items:center;}
+  .gbars{display:grid;gap:9px;}
+  .gbar{display:grid;grid-template-columns:104px 1fr 40px;align-items:center;gap:10px;font-size:.82rem;}
+  .track{height:9px;background:var(--panel2);border-radius:6px;overflow:hidden;border:1px solid var(--border);}
+  .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--terracotta));}
+  /* pitch + lanes */
+  .studio{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start;}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 0;font-size:.82rem;}
+  .lg{display:flex;align-items:center;gap:7px;}
+  .sw{width:22px;height:10px;border-radius:3px;display:inline-block;}
+  .lanerow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border);cursor:pointer;font-size:.86rem;}
+  .lanerow:hover{color:var(--terracotta);}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle;}
+  .funnel{display:grid;gap:7px;margin-top:6px;}
+  .fstep{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:10px;font-size:.8rem;}
+  .fstep .track{height:14px;}
+  .fstep .fill2{height:100%;background:var(--petrol);border-radius:6px;}
+  /* two-col */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  table{width:100%;border-collapse:collapse;font-size:.86rem;}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);}
+  th{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-faint);font-weight:600;}
+  .devchip{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--border);
+           border-radius:10px;padding:8px 11px;margin:5px 6px 0 0;font-size:.82rem;}
+  .use{font-size:.62rem;text-transform:uppercase;letter-spacing:.07em;color:#f7efe3;background:var(--petrol);
+       border-radius:6px;padding:2px 6px;}
+  .use.train{background:var(--terracotta);}
+  .tag{display:inline-block;font-size:.72rem;background:var(--panel2);border:1px solid var(--border);
+       border-radius:8px;padding:4px 9px;margin:4px 6px 0 0;}
+  .loop{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;}
+  .bignum{font-family:var(--serif);font-size:3.1rem;font-weight:600;line-height:1;}
+  .delta{font-family:var(--serif);font-size:2.2rem;color:var(--gold);}
+  .pill{display:inline-block;font-size:.72rem;padding:4px 10px;border-radius:20px;border:1px solid var(--border);}
+  .pill.warn{color:var(--terracotta);border-color:var(--terracotta);}
+  .footer{color:var(--ink-faint);font-size:.82rem;padding:40px 0 60px;}
+  svg{display:block;max-width:100%;}
+  @media(max-width:860px){.hero,.feature,.studio,.two,.loop{grid-template-columns:1fr;}
+    .three{grid-template-columns:1fr;} .hero{padding-top:48px;}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+
+<canvas id="backdrop"></canvas>
+
+<header><div class="wrap bar">
+  <span class="brand">HPX <b>·</b> Performance Lab</span>
+  <span class="sp"></span>
+  <button class="navlink" data-to="model">Model</button>
+  <button class="navlink" data-to="moment">The Moment</button>
+  <button class="navlink" data-to="diagnose">Diagnosis</button>
+  <button class="navlink" data-to="prescribe">Prescription</button>
+  <button class="navlink" data-to="team">Squad</button>
+  <button class="tbtn" id="theme">☾ / ☀</button>
+</div></header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Ecological-Dynamics Simulator</span>
+        <h1>See the game as <span class="k">affordances</span> — then train the ones your players keep missing.</h1>
+        <p class="lead">Every player is a vector of measured capacities. We simulate whether each opportunity on the pitch is <em>seen, chosen, and executed</em> — find exactly where it breaks down, and prescribe the lab work that fixes it.</p>
+        <div class="chips" id="heroChips"></div>
+      </div>
+      <div class="panel" style="padding:14px;background:transparent;border:none;box-shadow:none;">
+        <svg id="emblem" viewBox="0 0 360 300" aria-label="low-poly emblem"></svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="model"><div class="wrap">
+    <span class="eyebrow">01 — Players as vectors</span>
+    <h2>A squad measured, not guessed</h2>
+    <p class="lead">Each athlete carries 27 capacities across seven systems — perception, decision, locomotor, neuromuscular, technical, physiology, resilience — sourced from the Performance Lab instruments. Select a player to read their profile against the population mean.</p>
+    <div class="grid" style="grid-template-columns:1fr;margin-top:22px;">
+      <div class="feature panel" id="feature"></div>
+      <div class="pgrid" id="pgrid" style="margin-top:6px;"></div>
+    </div>
+  </div></section>
+
+  <section id="moment"><div class="wrap">
+    <span class="eyebrow">02 — The 4v3 moment</span>
+    <h2>Which options are actually alive?</h2>
+    <p class="lead"><b id="carrierName"></b> is on the ball in a 4v3. The engine scores every candidate action through four gates — does it <em>exist</em>, is it <em>perceived</em>, is it <em>selected</em>, is it <em>realized</em> — and paints each lane by how realizable it is. Click a lane to open its funnel.</p>
+    <div class="studio" style="margin-top:20px;">
+      <div class="panel">
+        <svg id="pitch" viewBox="0 0 520 400" aria-label="4v3 pitch"></svg>
+        <div class="legend">
+          <span class="lg"><i class="sw" style="background:var(--green)"></i> live · S ≥ .60</span>
+          <span class="lg"><i class="sw" style="background:var(--yellow)"></i> contested · .30–.60</span>
+          <span class="lg"><i class="sw" style="background:var(--red)"></i> shut · &lt; .30</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Candidate affordances</h3>
+        <div id="laneList"></div>
+        <div id="laneDetail" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="diagnose"><div class="wrap">
+    <span class="eyebrow">03 — Monte Carlo &amp; the bottleneck</span>
+    <h2>Where it breaks down, and why</h2>
+    <p class="lead">We roll the possession <span id="ntrials"></span> times under varied constraints — press, pitch size, fatigue — then decompose every failure. The verdict isn't vibes; it's the stage and the capacity holding this player back.</p>
+    <div class="two" style="margin-top:20px;">
+      <div class="panel">
+        <h3>Realized affordance rate by constraint</h3>
+        <svg id="mcChart" viewBox="0 0 480 260"></svg>
+      </div>
+      <div class="panel">
+        <h3>Failure attribution &amp; sensitivity</h3>
+        <div class="faint" style="font-size:.8rem;margin-bottom:6px;">Where failures occur (share of failed trials)</div>
+        <svg id="attr" viewBox="0 0 460 46"></svg>
+        <div class="faint" style="font-size:.8rem;margin:14px 0 6px;">If we raised this capacity by 1σ, realized rate would rise by…</div>
+        <svg id="tornado" viewBox="0 0 460 200"></svg>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px;border-color:var(--terracotta);">
+      <span class="eyebrow">Diagnosis</span>
+      <div style="font-family:var(--serif);font-size:1.5rem;margin-top:4px;" id="bnLabel"></div>
+    </div>
+  </div></section>
+
+  <section id="prescribe"><div class="wrap">
+    <span class="eyebrow">04 — The prescription</span>
+    <h2>A constraint-led block, on real lab equipment</h2>
+    <div class="panel" style="margin-top:18px;">
+      <div class="two">
+        <div>
+          <span class="eyebrow">Hypothesis</span>
+          <p style="margin-top:6px;" id="rxHyp"></p>
+          <span class="eyebrow">Devices — measure &amp; train</span>
+          <div id="rxDevices" style="margin-top:8px;"></div>
+          <span class="eyebrow" style="display:block;margin-top:16px;">Tests tracked</span>
+          <div id="rxTests" style="margin-top:6px;"></div>
+        </div>
+        <div>
+          <div class="three" style="grid-template-columns:1fr;gap:14px;">
+            <div><span class="eyebrow">Task constraints</span><div id="cxTask"></div></div>
+            <div><span class="eyebrow">Environment constraints</span><div id="cxEnv"></div></div>
+            <div><span class="eyebrow">Individual constraints</span><div id="cxInd"></div></div>
+          </div>
+          <div class="tile" style="margin-top:14px;">
+            <div class="l">Expected adaptation</div>
+            <div class="v" id="rxAdapt"></div>
+            <div class="l" id="rxTransfer" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="loopSec"><div class="wrap">
+    <span class="eyebrow">05 — Closing the loop</span>
+    <h2>Re-simulate on the projected post-block data</h2>
+    <p class="lead">We shift the trained capacity by its expected dose–response, regenerate consistent test data, and re-run the exact same scenario. The lift is measured in the currency that matters: realized affordances.</p>
+    <div class="panel loop" style="margin-top:20px;">
+      <div style="text-align:center;">
+        <div class="l faint" style="text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;">Baseline</div>
+        <div class="bignum" id="r0"></div>
+        <div class="muted" id="b0" style="font-size:.82rem;margin-top:6px;"></div>
+      </div>
+      <div style="text-align:center;">
+        <div class="delta" id="dR"></div>
+        <div class="faint" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;">realized rate</div>
+        <div id="resolvePill" style="margin-top:10px;"></div>
+      </div>
+      <div style="text-align:center;">
+        <div class="l faint" style="text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;">After block</div>
+        <div class="bignum" id="r1" style="color:var(--gold);"></div>
+        <div class="muted" id="b1" style="font-size:.82rem;margin-top:6px;"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="team"><div class="wrap">
+    <span class="eyebrow">06 — The whole squad</span>
+    <h2>Coordination, role fit, and where to spend training</h2>
+    <p class="lead">Individual plans roll up to a team picture: who connects with whom, who fits which role, and the shared bottlenecks worth building a block around.</p>
+    <div class="studio" style="margin-top:20px;">
+      <div class="panel">
+        <h3>Synergy graph</h3>
+        <div class="faint" style="font-size:.8rem;margin-bottom:4px;">Edge weight = tempo-sync × spatial understanding. Thicker = tighter partnership.</div>
+        <svg id="synergy" viewBox="0 0 460 380"></svg>
+      </div>
+      <div class="panel">
+        <h3>Squad by overall capacity</h3>
+        <div style="overflow-x:auto;"><table id="squad"></table></div>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="wrap footer" id="foot"></div>
+</main>
+
+<script type="application/json" id="data">{"players": [{"id": "p01", "name": "Nadia Okafor", "role": "AM", "arch": "perceptor", "g": {"perception": 69.5, "decision": 62.8, "locomotor": 48.8, "neuromuscular": 45.7, "technical": 52.6, "physiology": 49.3, "resilience": 50.1}, "overall": 54.5}, {"id": "p02", "name": "Th\u00e9o Marchand", "role": "W", "arch": "athlete", "g": {"perception": 44.2, "decision": 48.6, "locomotor": 71.0, "neuromuscular": 62.8, "technical": 45.6, "physiology": 56.0, "resilience": 49.0}, "overall": 53.9}, {"id": "p03", "name": "Ren Takahashi", "role": "CM", "arch": "technician", "g": {"perception": 55.7, "decision": 58.1, "locomotor": 45.6, "neuromuscular": 47.8, "technical": 70.7, "physiology": 50.2, "resilience": 54.2}, "overall": 54.5}, {"id": "p04", "name": "Beatriz Alvarez", "role": "CM", "arch": "engine", "g": {"perception": 47.2, "decision": 52.7, "locomotor": 59.9, "neuromuscular": 45.5, "technical": 45.9, "physiology": 73.8, "resilience": 58.1}, "overall": 54.4}, {"id": "p05", "name": "Kai Lindqvist", "role": "ST", "arch": "fragile_elite", "g": {"perception": 64.4, "decision": 62.8, "locomotor": 60.0, "neuromuscular": 55.4, "technical": 66.1, "physiology": 48.0, "resilience": 20.6}, "overall": 55.2}, {"id": "p06", "name": "Marco Devlin", "role": "AM", "arch": "balanced", "g": {"perception": 53.9, "decision": 54.6, "locomotor": 54.3, "neuromuscular": 52.8, "technical": 54.9, "physiology": 56.1, "resilience": 53.0}, "overall": 54.2}, {"id": "p07", "name": "Youssef Haddad", "role": "DM", "arch": "connector", "g": {"perception": 62.2, "decision": 64.8, "locomotor": 51.4, "neuromuscular": 46.5, "technical": 58.2, "physiology": 53.3, "resilience": 55.7}, "overall": 55.9}, {"id": "p08", "name": "Dylan Pierce", "role": "ST", "arch": "poacher", "g": {"perception": 61.2, "decision": 53.7, "locomotor": 64.9, "neuromuscular": 58.0, "technical": 55.7, "physiology": 42.4, "resilience": 53.2}, "overall": 55.9}, {"id": "p09", "name": "Ana Sokolova", "role": "FB", "arch": "athlete", "g": {"perception": 46.1, "decision": 49.9, "locomotor": 70.6, "neuromuscular": 67.3, "technical": 44.9, "physiology": 59.2, "resilience": 53.3}, "overall": 55.8}, {"id": "p10", "name": "Ibrahim Ndiaye", "role": "W", "arch": "technician", "g": {"perception": 54.3, "decision": 56.7, "locomotor": 48.6, "neuromuscular": 43.8, "technical": 69.0, "physiology": 49.0, "resilience": 52.6}, "overall": 53.4}, {"id": "p11", "name": "Lucas Moretti", "role": "CM", "arch": "perceptor", "g": {"perception": 69.2, "decision": 62.4, "locomotor": 46.0, "neuromuscular": 46.3, "technical": 52.3, "physiology": 48.3, "resilience": 51.9}, "overall": 54.1}, {"id": "p12", "name": "Sofia Reyes", "role": "CB", "arch": "balanced", "g": {"perception": 54.9, "decision": 55.1, "locomotor": 54.5, "neuromuscular": 53.3, "technical": 55.4, "physiology": 51.2, "resilience": 53.3}, "overall": 54.0}], "edges": [{"a": "p01", "b": "p05", "tempo_sync": 0.82, "spatial": 0.78, "weight": 0.794}, {"a": "p01", "b": "p08", "tempo_sync": 0.74, "spatial": 0.71, "weight": 0.72}, {"a": "p01", "b": "p02", "tempo_sync": 0.68, "spatial": 0.66, "weight": 0.667}, {"a": "p05", "b": "p08", "tempo_sync": 0.63, "spatial": 0.7, "weight": 0.654}, {"a": "p02", "b": "p01", "tempo_sync": 0.68, "spatial": 0.66, "weight": 0.667}, {"a": "p07", "b": "p01", "tempo_sync": 0.8, "spatial": 0.75, "weight": 0.767}, {"a": "p07", "b": "p03", "tempo_sync": 0.77, "spatial": 0.72, "weight": 0.737}, {"a": "p03", "b": "p04", "tempo_sync": 0.71, "spatial": 0.69, "weight": 0.697}, {"a": "p11", "b": "p01", "tempo_sync": 0.66, "spatial": 0.7, "weight": 0.674}, {"a": "p08", "b": "p02", "tempo_sync": 0.6, "spatial": 0.64, "weight": 0.614}, {"a": "p10", "b": "p02", "tempo_sync": 0.58, "spatial": 0.61, "weight": 0.591}, {"a": "p04", "b": "p05", "tempo_sync": 0.55, "spatial": 0.6, "weight": 0.568}], "carrier": "p01", "lanes": [{"id": "l1", "type": "line_splitting_pass", "from": "p01", "to": "p05", "cooperative": false, "exists": true, "difficulty": 0.527, "p_perc": 0.796, "p_sel": 0.147, "p_real": 0.434, "S": 0.345, "color": "yellow", "geometry": {"x1": 20.0, "y1": 15.0, "x2": 28.5, "y2": 20.0}}, {"id": "l2", "type": "line_splitting_pass", "from": "p01", "to": "p08", "cooperative": false, "exists": true, "difficulty": 0.408, "p_perc": 0.823, "p_sel": 0.18, "p_real": 0.484, "S": 0.398, "color": "yellow", "geometry": {"x1": 20.0, "y1": 15.0, "x2": 27.0, "y2": 10.0}}, {"id": "l3", "type": "through_ball_timing_run", "from": "p01", "to": "p05", "cooperative": true, "exists": true, "difficulty": 0.669, "p_perc": 0.802, "p_sel": 0.148, "p_real": 0.425, "S": 0.341, "color": "yellow", "geometry": {"x1": 20.0, "y1": 15.0, "x2": 31.5, "y2": 20.0}}, {"id": "l4", "type": "switch_of_play", "from": "p01", "to": "p02", "cooperative": false, "exists": true, "difficulty": 0.19, "p_perc": 0.892, "p_sel": 0.138, "p_real": 0.525, "S": 0.468, "color": "yellow", "geometry": {"x1": 20.0, "y1": 15.0, "x2": 24.0, "y2": 26.0}}, {"id": "l5", "type": "one_v_one_dribble", "from": "p01", "to": null, "cooperative": false, "exists": false, "difficulty": 0.855, "p_perc": 0.0, "p_sel": 0.0, "p_real": 0.0, "S": 0.0, "color": "red", "geometry": {"x1": 20.0, "y1": 15.0, "x2": 26.0, "y2": 16.0}}, {"id": "l6", "type": "give_and_go", "from": "p01", "to": "p08", "cooperative": true, "exists": true, "difficulty": 0.408, "p_perc": 0.823, "p_sel": 0.177, "p_real": 0.513, "S": 0.422, "color": "yellow", "geometry": {"x1": 20.0, "y1": 15.0, "x2": 27.0, "y2": 10.0}}, {"id": "l7", "type": "driving_run_into_space", "from": "p01", "to": null, "cooperative": false, "exists": true, "difficulty": 0.717, "p_perc": 0.745, "p_sel": 0.097, "p_real": 0.316, "S": 0.235, "color": "red", "geometry": {"x1": 20.0, "y1": 15.0, "x2": 29.0, "y2": 13.0}}, {"id": "l8", "type": "hold_retain", "from": "p01", "to": null, "cooperative": false, "exists": true, "difficulty": 0.1, "p_perc": 0.905, "p_sel": 0.113, "p_real": 0.808, "S": 0.731, "color": "green", "geometry": {"x1": 20.0, "y1": 15.0, "x2": 18.0, "y2": 15.0}}], "aff_kpis": {"realized_affordance_rate": 0.335, "progression_prob": 0.289, "turnover_risk": 0.303, "best_lane_id": "l8"}, "mc": [{"label": "baseline 4v3 \u00b7 med press", "constraints": {"pitch_length": 40.0, "pitch_width": 30.0, "numeric_relation": "4v3", "press_intensity": 0.5, "target_rule": "progress_line", "fatigue_precondition": 0.0, "ball_speed": 18.0}, "realized_rate": 0.409, "progression_odds": 0.409, "turnover_risk": 0.464, "fatigue": {"mean_end_load": 1.0, "trajectory": [0.0, 0.03, 0.06, 0.09, 0.12, 0.15]}, "tissue_flag_rate": 0.0, "ci95": {"realized_rate_lo": 0.397, "realized_rate_hi": 0.422}, "stage_failures": {"perceive": 0.0, "select": 0.215, "realize": 0.785}}, {"label": "high press", "constraints": {"pitch_length": 40.0, "pitch_width": 30.0, "numeric_relation": "4v3", "press_intensity": 0.85, "target_rule": "progress_line", "fatigue_precondition": 0.0, "ball_speed": 18.0}, "realized_rate": 0.379, "progression_odds": 0.379, "turnover_risk": 0.467, "fatigue": {"mean_end_load": 1.28, "trajectory": [0.0, 0.038, 0.077, 0.115, 0.154, 0.192]}, "tissue_flag_rate": 0.252, "ci95": {"realized_rate_lo": 0.366, "realized_rate_hi": 0.391}, "stage_failures": {"perceive": 0.0, "select": 0.248, "realize": 0.752}}, {"label": "larger pitch", "constraints": {"pitch_length": 52.0, "pitch_width": 30.0, "numeric_relation": "4v3", "press_intensity": 0.5, "target_rule": "progress_line", "fatigue_precondition": 0.0, "ball_speed": 18.0}, "realized_rate": 0.452, "progression_odds": 0.452, "turnover_risk": 0.435, "fatigue": {"mean_end_load": 1.0, "trajectory": [0.0, 0.03, 0.06, 0.09, 0.12, 0.15]}, "tissue_flag_rate": 0.0, "ci95": {"realized_rate_lo": 0.44, "realized_rate_hi": 0.465}, "stage_failures": {"perceive": 0.0, "select": 0.205, "realize": 0.795}}, {"label": "fatigued \u00b7 high press", "constraints": {"pitch_length": 40.0, "pitch_width": 30.0, "numeric_relation": "4v3", "press_intensity": 0.85, "target_rule": "progress_line", "fatigue_precondition": 0.6, "ball_speed": 18.0}, "realized_rate": 0.296, "progression_odds": 0.296, "turnover_risk": 0.527, "fatigue": {"mean_end_load": 2.048, "trajectory": [0.6, 0.661, 0.723, 0.784, 0.846, 0.907]}, "tissue_flag_rate": 0.25, "ci95": {"realized_rate_lo": 0.285, "realized_rate_hi": 0.308}, "stage_failures": {"perceive": 0.0, "select": 0.251, "realize": 0.749}}], "n_trials": 6000, "bottleneck": {"label": "Execution-limited: first_touch under high press", "stage": "realize", "cap": "first_touch", "attribution": {"perceive": 0.0, "select": 0.248, "realize": 0.752}, "sens": [{"capacity": "first_touch", "delta_rate": 0.0604}, {"capacity": "acceleration", "delta_rate": 0.052}, {"capacity": "cod_agility", "delta_rate": 0.0513}, {"capacity": "execution_fidelity", "delta_rate": 0.0436}, {"capacity": "visual_reaction", "delta_rate": 0.0263}, {"capacity": "max_force", "delta_rate": 0.0189}, {"capacity": "mot_tracking", "delta_rate": 0.0186}, {"capacity": "anticipation", "delta_rate": 0.0147}], "cond": "high press"}, "rx": {"hypothesis": "Raising first_touch will lift realized progression rate in tight lanes under high press by moving the realize stage past its current gate.", "constraints": {"task": ["directional first-touch out of pressure (2-touch)", "receive-on-the-half-turn constraint"], "environment": ["weighted/variable service under a closing defender", "reduced control zone"], "individual": ["representative first-touch reps with high-speed video feedback"]}, "devices": [{"name": "High-speed cameras (240-1000fps)", "group": "Biomechanics & motion capture", "use": "measure_train"}, {"name": "Inertial IMU suit (Xsens MVN)", "group": "Biomechanics & motion capture", "use": "measure"}, {"name": "Video 2D (Dartfish/Hudl)", "group": "Biomechanics & motion capture", "use": "measure"}], "tests": ["first_touch_error_cm", "gesture_timing_ms", "sim_realized_rate"], "adapt": {"capacity": "first_touch", "delta_mu": 12.0, "weeks": 6, "responder_rate": 0.8}, "transfer": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."}, "loop": {"player_id": "p01", "scenario_id": "scn_4v3_baseline", "condition_label": "high press", "prescription_id": "rx_p01_first_touch", "baseline": {"realized_rate": 0.388, "bottleneck_label": "Execution-limited: first_touch under high press", "primary_stage": "realize", "primary_capacity": "first_touch"}, "post": {"realized_rate": 0.419, "bottleneck_label": "Execution-limited: first_touch under high press", "primary_stage": "realize", "primary_capacity": "first_touch"}, "delta_realized": 0.032, "resolved": false, "capacity_change": {"first_touch": {"before_mu": 55.5, "after_mu": 65.1}}}, "carrier_name": "Nadia Okafor", "pitch": {"length": 40.0, "width": 30.0, "prog": 32.0}, "scn_players": [{"id": "p01", "team": "attack", "role": "AM", "x": 20.0, "y": 15.0, "ball": true}, {"id": "p05", "team": "attack", "role": "ST", "x": 28.5, "y": 20.0, "ball": false}, {"id": "p08", "team": "attack", "role": "ST", "x": 27.0, "y": 10.0, "ball": false}, {"id": "p02", "team": "attack", "role": "W", "x": 24.0, "y": 26.0, "ball": false}, {"id": "d1", "team": "defense", "role": "CB", "x": 26.0, "y": 16.0, "ball": false}, {"id": "d2", "team": "defense", "role": "CB", "x": 29.0, "y": 12.0, "ball": false}, {"id": "d3", "team": "defense", "role": "CB", "x": 28.0, "y": 22.5, "ball": false}]}</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const root = document.documentElement;
+  const cssv = (n)=>getComputedStyle(root).getPropertyValue(n).trim();
+  function palette(){return {
+    bg:cssv('--bg'),bg2:cssv('--bg2'),panel:cssv('--panel'),panel2:cssv('--panel2'),border:cssv('--border'),
+    ink:cssv('--ink'),soft:cssv('--ink-soft'),faint:cssv('--ink-faint'),
+    terra:cssv('--terracotta'),petrol:cssv('--petrol'),gold:cssv('--gold'),
+    green:cssv('--green'),yellow:cssv('--yellow'),red:cssv('--red')};}
+  const laneCol=(c,P)=>c==='green'?P.green:c==='yellow'?P.yellow:P.red;
+  const SVG='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){const e=document.createElementNS(SVG,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+  function clr(node){while(node.firstChild)node.removeChild(node.firstChild);}
+  const pct=(x)=>Math.round(x*100)+'%';
+  const f2=(x)=>x.toFixed(2);
+
+  // ---------- low-poly backdrop ----------
+  const cv=document.getElementById('backdrop'),cx=cv.getContext('2d');
+  let facets=[];
+  function mixHex(a,b,t){const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
+    const r=Math.round(((pa>>16)&255)*(1-t)+((pb>>16)&255)*t);
+    const g=Math.round(((pa>>8)&255)*(1-t)+((pb>>8)&255)*t);
+    const bl=Math.round((pa&255)*(1-t)+(pb&255)*t);
+    return 'rgb('+r+','+g+','+bl+')';}
+  function buildMesh(){
+    const P=palette();const W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio;
+    cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
+    const step=Math.max(90,Math.min(150,innerWidth/9))*devicePixelRatio;
+    const cols=Math.ceil(W/step)+2,rows=Math.ceil(H/step)+2;const pts=[];
+    for(let j=0;j<rows;j++){pts[j]=[];for(let i=0;i<cols;i++){
+      const jitter=step*0.34;pts[j][i]={x:(i-1)*step+(Math.sin(i*12.9+j*7.1)*jitter),y:(j-1)*step+(Math.cos(i*4.3+j*9.7)*jitter)};}}
+    facets=[];
+    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
+      const a=pts[j][i],b=pts[j][i+1],c=pts[j+1][i],d=pts[j+1][i+1];
+      const n1=(Math.sin(i*2.1+j*3.7)+1)/2, n2=(Math.cos(i*3.3+j*1.9)+1)/2;
+      facets.push({p:[a,b,d],t:n1});facets.push({p:[a,d,c],t:n2});
+    }
+    // shade toward ink very slightly for a hand-cut paper feel
+    for(const f of facets){f.fill=mixHex(P.bg, P.ink, 0.015+f.t*0.05);}
+  }
+  function drawMesh(prog){
+    const P=palette();cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle=P.bg;cx.fillRect(0,0,cv.width,cv.height);
+    facets.forEach((f,idx)=>{
+      const app = reduce?1:Math.max(0,Math.min(1,(prog*facets.length - idx)/28));
+      if(app<=0)return;
+      cx.globalAlpha=app;cx.beginPath();cx.moveTo(f.p[0].x,f.p[0].y);cx.lineTo(f.p[1].x,f.p[1].y);cx.lineTo(f.p[2].x,f.p[2].y);cx.closePath();
+      cx.fillStyle=f.fill;cx.fill();
+      cx.strokeStyle='rgba(120,95,60,0.05)';cx.lineWidth=devicePixelRatio;cx.stroke();
+    });
+    cx.globalAlpha=1;
+  }
+  function animateMesh(){buildMesh();if(reduce){drawMesh(1);return;}
+    let s=null;function step(ts){if(!s)s=ts;const p=Math.min(1,(ts-s)/900);drawMesh(p);if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+  addEventListener('resize',()=>{clearTimeout(cv._t);cv._t=setTimeout(()=>{buildMesh();drawMesh(1);},150);});
+
+  // ---------- faceted emblem (hexagon gem) ----------
+  function emblem(){
+    const P=palette(),svg=document.getElementById('emblem');clr(svg);
+    const cxp=180,cyp=150,R=110;const pts=[];
+    for(let k=0;k<6;k++){const a=-Math.PI/2+k*Math.PI/3;pts.push([cxp+R*Math.cos(a),cyp+R*Math.sin(a)]);}
+    const cols=[P.terra,P.gold,P.terra,P.petrol,P.gold,P.petrol];
+    for(let k=0;k<6;k++){const p1=pts[k],p2=pts[(k+1)%6];
+      const tri=el('polygon',{points:`${cxp},${cyp} ${p1[0]},${p1[1]} ${p2[0]},${p2[1]}`,
+        fill:mixHex(cols[k],P.bg,0.12+ (k%2)*0.18),stroke:P.bg,'stroke-width':1.5},svg);
+      if(!reduce){tri.style.opacity=0;tri.animate([{opacity:0},{opacity:1}],{duration:600,delay:120*k,fill:'forwards',easing:'ease-out'});}
+    }
+    // inner facet ring
+    for(let k=0;k<6;k++){const a=-Math.PI/2+k*Math.PI/3;const r2=42;
+      el('circle',{cx:cxp+r2*Math.cos(a),cy:cyp+r2*Math.sin(a),r:3.2,fill:P.bg,opacity:.8},svg);}
+    el('circle',{cx:cxp,cy:cyp,r:6,fill:P.gold},svg);
+  }
+
+  // ---------- hero chips + tiles ----------
+  function hero(){
+    const K=DATA.aff_kpis,loop=DATA.loop;
+    const chips=[[DATA.players.length,'players modelled'],[DATA.mc.length,'constraint conditions'],
+      [DATA.n_trials.toLocaleString(),'Monte Carlo trials'],['+'+Math.round(loop.delta_realized*100)+' pts','projected realized-rate lift']];
+    document.getElementById('heroChips').innerHTML=chips.map(c=>`<span class="chip"><span class="v">${c[0]}</span><span class="l">${c[1]}</span></span>`).join('');
+    document.getElementById('carrierName').textContent=DATA.carrier_name;
+    document.getElementById('ntrials').textContent=DATA.n_trials.toLocaleString();
+  }
+
+  // ---------- faceted radar ----------
+  const GORDER=['perception','decision','locomotor','neuromuscular','technical','physiology','resilience'];
+  const GLAB={perception:'Perception',decision:'Decision',locomotor:'Locomotor',neuromuscular:'Power',technical:'Technical',physiology:'Physiology',resilience:'Resilience'};
+  function radar(svg,g,size){
+    const P=palette();clr(svg);const c=size/2,R=size/2-30;
+    el('rect',{x:0,y:0,width:size,height:size,fill:'none'},svg);
+    // rings
+    [0.33,0.66,1].forEach(rr=>{const pp=GORDER.map((_,k)=>{const a=-Math.PI/2+k*2*Math.PI/7;return `${c+R*rr*Math.cos(a)},${c+R*rr*Math.sin(a)}`;}).join(' ');
+      el('polygon',{points:pp,fill:'none',stroke:P.border,'stroke-width':1},svg);});
+    // population mean ring (50)
+    const meanR=R*0.5;const mp=GORDER.map((_,k)=>{const a=-Math.PI/2+k*2*Math.PI/7;return `${c+meanR*Math.cos(a)},${c+meanR*Math.sin(a)}`;}).join(' ');
+    el('polygon',{points:mp,fill:'none',stroke:P.faint,'stroke-width':1,'stroke-dasharray':'3 3'},svg);
+    // value verts
+    const V=GORDER.map((gk,k)=>{const a=-Math.PI/2+k*2*Math.PI/7;const rr=R*Math.max(.06,g[gk]/100);return {x:c+rr*Math.cos(a),y:c+rr*Math.sin(a),a};});
+    // faceted fill: center to each edge
+    for(let k=0;k<7;k++){const v1=V[k],v2=V[(k+1)%7];
+      el('polygon',{points:`${c},${c} ${v1.x},${v1.y} ${v2.x},${v2.y}`,
+        fill:mixHex(P.gold,P.terra,(k%2)?0.15:0.5),opacity:.62,stroke:P.panel,'stroke-width':1},svg);}
+    el('polygon',{points:V.map(v=>`${v.x},${v.y}`).join(' '),fill:'none',stroke:P.terra,'stroke-width':2},svg);
+    // labels
+    GORDER.forEach((gk,k)=>{const a=-Math.PI/2+k*2*Math.PI/7;const lx=c+(R+16)*Math.cos(a),ly=c+(R+16)*Math.sin(a);
+      el('text',{x:lx,y:ly,fill:P.soft,'font-size':10,'text-anchor':'middle','dominant-baseline':'middle','font-family':'var(--sans)'},svg).textContent=GLAB[gk];
+      V[k]&&el('circle',{cx:V[k].x,cy:V[k].y,r:2.5,fill:P.terra},svg);});
+  }
+
+  function players(){
+    const grid=document.getElementById('pgrid');
+    grid.innerHTML=DATA.players.map(p=>`<div class="pcard" data-id="${p.id}">
+      <svg viewBox="0 0 120 120" style="width:100%;height:auto" class="mini" data-mid="${p.id}"></svg>
+      <div class="nm">${p.name}</div><div class="rl">${p.role}</div><div class="arch">${p.arch.replace('_',' ')}</div></div>`).join('');
+    DATA.players.forEach(p=>radar(grid.querySelector(`[data-mid="${p.id}"]`),p.g,120));
+    grid.querySelectorAll('.pcard').forEach(c=>c.onclick=()=>feature(c.dataset.id));
+    feature(DATA.carrier);
+  }
+  function feature(id){
+    document.querySelectorAll('.pcard').forEach(c=>c.classList.toggle('active',c.dataset.id===id));
+    const p=DATA.players.find(x=>x.id===id),F=document.getElementById('feature');
+    F.innerHTML=`<div><svg id="bigradar" viewBox="0 0 300 300" style="width:100%;height:auto"></svg></div>
+      <div><span class="eyebrow">${p.role} · ${p.arch.replace('_',' ')}</span>
+      <h3 style="margin:.2em 0 .1em;font-size:1.7rem">${p.name}</h3>
+      <div class="muted" style="margin-bottom:14px;">Overall capacity index <b style="color:var(--gold)">${p.overall}</b> / 100 · dashed ring marks the population mean (50).</div>
+      <div class="gbars">${GORDER.map(g=>`<div class="gbar"><span class="muted">${GLAB[g]}</span>
+        <span class="track"><span class="fill" style="width:${p.g[g]}%"></span></span><span class="mono-num" style="text-align:right">${p.g[g]}</span></div>`).join('')}</div></div>`;
+    radar(document.getElementById('bigradar'),p.g,300);
+  }
+
+  // ---------- pitch ----------
+  const scnById={};DATA.scn_players.forEach(s=>scnById[s.id]=s);
+  let selLane=null;
+  function pitch(){
+    const P=palette(),svg=document.getElementById('pitch');clr(svg);
+    const W=520,H=400,pad=26,pl=DATA.pitch.length,pw=DATA.pitch.width;
+    const X=x=>pad+(x/pl)*(W-2*pad),Y=y=>H-pad-(y/pw)*(H-2*pad);
+    // field facets (very subtle)
+    for(let i=0;i<pl;i+=8)for(let j=0;j<pw;j+=10){const t=((i*3+j*7)%20)/20;
+      el('polygon',{points:`${X(i)},${Y(j)} ${X(i+8)},${Y(j)} ${X(i+4)},${Y(j+10)}`,fill:mixHex(P.panel2,P.petrol,0.03+t*0.05),opacity:.5},svg);}
+    el('rect',{x:pad,y:pad,width:W-2*pad,height:H-2*pad,fill:'none',stroke:P.border,'stroke-width':1.5,rx:6},svg);
+    // progression line
+    el('line',{x1:X(DATA.pitch.prog),y1:pad,x2:X(DATA.pitch.prog),y2:H-pad,stroke:P.gold,'stroke-width':2,'stroke-dasharray':'6 5'},svg);
+    el('text',{x:X(DATA.pitch.prog)+5,y:pad+14,fill:P.gold,'font-size':10,'font-family':'var(--sans)'},svg).textContent='progression';
+    // lanes as tapered polygons
+    DATA.lanes.forEach(l=>{if(!l.geometry)return;const g=l.geometry;
+      const x1=X(g.x1),y1=Y(g.y1),x2=X(g.x2),y2=Y(g.y2);
+      const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+      const w1=l.exists?7:2.5,w2=2;
+      const poly=`${x1+nx*w1},${y1+ny*w1} ${x2+nx*w2},${y2+ny*w2} ${x2-nx*w2},${y2-ny*w2} ${x1-nx*w1},${y1-ny*w1}`;
+      const pgon=el('polygon',{points:poly,fill:laneCol(l.color,P),opacity:l.exists?(selLane===l.id?0.85:0.5):0.16,
+        stroke:selLane===l.id?P.ink:'none','stroke-width':selLane===l.id?1.5:0,'stroke-dasharray':l.exists?'none':'4 3',
+        style:'cursor:pointer;transition:opacity .2s'},svg);
+      pgon.onclick=()=>{selLane=l.id;pitch();laneDetail(l);highlightRow(l.id);};
+    });
+    // players as faceted gems
+    DATA.scn_players.forEach(s=>{const cxp=X(s.x),cyp=Y(s.y),col=s.team==='attack'?P.terra:P.petrol;gem(svg,cxp,cyp,11,col,P,s.ball);
+      el('text',{x:cxp,y:cyp+22,fill:P.soft,'font-size':9,'text-anchor':'middle','font-family':'var(--sans)'},svg).textContent=s.id.toUpperCase();});
+  }
+  function gem(svg,cx0,cy0,r,col,P,carrier){
+    if(carrier)el('circle',{cx:cx0,cy:cy0,r:r+5,fill:'none',stroke:P.gold,'stroke-width':2},svg);
+    const pts=[];for(let k=0;k<6;k++){const a=-Math.PI/2+k*Math.PI/3;pts.push([cx0+r*Math.cos(a),cy0+r*Math.sin(a)]);}
+    for(let k=0;k<6;k++){const p1=pts[k],p2=pts[(k+1)%6];
+      el('polygon',{points:`${cx0},${cy0} ${p1[0]},${p1[1]} ${p2[0]},${p2[1]}`,fill:mixHex(col,P.bg,(k%2)?0.05:0.28),stroke:P.bg,'stroke-width':1},svg);}
+  }
+  const LTYPE={line_splitting_pass:'Line-splitting pass',through_ball_timing_run:'Through-ball + timed run',third_man_run:'Third-man run',switch_of_play:'Switch of play',one_v_one_dribble:'1v1 dribble',give_and_go:'Give-and-go',driving_run_into_space:'Driving run',hold_retain:'Hold / retain'};
+  function laneList(){
+    const box=document.getElementById('laneList');
+    box.innerHTML=DATA.lanes.map(l=>`<div class="lanerow" data-id="${l.id}">
+      <span><i class="dot" style="background:${l.exists?'var(--'+(l.color==='green'?'green':l.color==='yellow'?'yellow':'red')+')':'var(--border)'}"></i>${LTYPE[l.type]}${l.cooperative?' <span class="faint">· coop</span>':''}</span>
+      <b class="mono-num">${l.exists?f2(l.S):'—'}</b></div>`).join('');
+    box.querySelectorAll('.lanerow').forEach(r=>r.onclick=()=>{const l=DATA.lanes.find(x=>x.id===r.dataset.id);selLane=l.id;pitch();laneDetail(l);highlightRow(l.id);});
+  }
+  function highlightRow(id){document.querySelectorAll('.lanerow').forEach(r=>r.style.fontWeight=r.dataset.id===id?'700':'400');}
+  function laneDetail(l){
+    const D=document.getElementById('laneDetail');
+    if(!l.exists){D.innerHTML=`<div class="panel" style="background:var(--bg2)"><b>${LTYPE[l.type]}</b> — no objective affordance here (lane blocked / target not ahead).</div>`;return;}
+    const steps=[['Exists',1],['Perceived',l.p_perc],['Selected',l.p_sel],['Realized',l.p_real]];
+    D.innerHTML=`<div class="panel" style="background:var(--bg2)"><div style="display:flex;justify-content:space-between;align-items:baseline">
+      <b>${LTYPE[l.type]}</b><span class="pill" style="border-color:${laneCol(l.color,palette())};color:${laneCol(l.color,palette())}">${l.color} · S=${f2(l.S)}</span></div>
+      <div class="faint" style="font-size:.78rem;margin:4px 0 10px">difficulty ${f2(l.difficulty)}${l.cooperative?' · cooperative (uses synergy)':''}</div>
+      <div class="funnel">${steps.map(s=>`<div class="fstep"><span class="muted">${s[0]}</span>
+        <span class="track"><span class="fill2" style="width:${Math.max(2,s[1]*100)}%"></span></span>
+        <span class="mono-num" style="text-align:right">${pct(s[1])}</span></div>`).join('')}</div></div>`;
+  }
+
+  // ---------- monte carlo ----------
+  function mcChart(){
+    const P=palette(),svg=document.getElementById('mcChart');clr(svg);const W=480,H=260,pad=42,bw=64,gap=(W-2*pad-bw*DATA.mc.length)/(DATA.mc.length-1);
+    const maxv=0.6;const Y=v=>H-pad-(v/maxv)*(H-2*pad-10);
+    [0,.2,.4,.6].forEach(g=>{el('line',{x1:pad,y1:Y(g),x2:W-pad,y2:Y(g),stroke:P.border,'stroke-width':1},svg);
+      el('text',{x:pad-8,y:Y(g)+3,fill:P.faint,'font-size':9,'text-anchor':'end','font-family':'var(--sans)'},svg).textContent=Math.round(g*100)+'%';});
+    DATA.mc.forEach((c,i)=>{const x=pad+i*(bw+gap);
+      // bar
+      el('rect',{x:x,y:Y(c.realized_rate),width:bw,height:H-pad-Y(c.realized_rate),rx:4,
+        fill:mixHex(P.terra,P.gold,i/3)},svg);
+      // CI whisker
+      el('line',{x1:x+bw/2,y1:Y(c.ci95.realized_rate_lo),x2:x+bw/2,y2:Y(c.ci95.realized_rate_hi),stroke:P.ink,'stroke-width':1.5},svg);
+      el('line',{x1:x+bw/2-5,y1:Y(c.ci95.realized_rate_hi),x2:x+bw/2+5,y2:Y(c.ci95.realized_rate_hi),stroke:P.ink,'stroke-width':1.5},svg);
+      el('text',{x:x+bw/2,y:Y(c.realized_rate)-7,fill:P.ink,'font-size':11,'text-anchor':'middle','font-weight':600,'font-family':'var(--sans)'},svg).textContent=pct(c.realized_rate);
+      // label wrap
+      const lab=c.label.replace(/·/g,'').split(' ').slice(0,3).join(' ');
+      el('text',{x:x+bw/2,y:H-pad+14,fill:P.soft,'font-size':9,'text-anchor':'middle','font-family':'var(--sans)'},svg).textContent=c.label.length>16?c.label.slice(0,15)+'…':c.label;
+      // tissue flag tick
+      if(c.tissue_flag_rate>0.01)el('text',{x:x+bw/2,y:H-pad+26,fill:P.red,'font-size':8,'text-anchor':'middle','font-family':'var(--sans)'},svg).textContent='⚠ tissue '+pct(c.tissue_flag_rate);
+    });
+  }
+  function attribution(){
+    const P=palette(),svg=document.getElementById('attr');clr(svg);const W=460,H=46,a=DATA.bottleneck.attribution;
+    const segs=[['perceive',a.perceive,P.petrol],['select',a.select,P.gold],['realize',a.realize,P.terra]];
+    let x=0;segs.forEach(s=>{const w=s[1]*W;if(w<0.5)return;
+      el('rect',{x:x,y:6,width:Math.max(0,w-1.5),height:20,rx:3,fill:s[2]},svg);
+      if(w>60)el('text',{x:x+w/2,y:20,fill:'#f7efe3','font-size':10,'text-anchor':'middle','font-family':'var(--sans)'},svg).textContent=s[0]+' '+pct(s[1]);
+      x+=w;});
+    let lx=0;segs.forEach(s=>{el('text',{x:lx+ s[1]*W/2,y:40,fill:P.soft,'font-size':9,'text-anchor':'middle','font-family':'var(--sans)'},svg).textContent = s[1]>=0.03? '' : '';lx+=s[1]*W;});
+  }
+  function tornado(){
+    const P=palette(),svg=document.getElementById('tornado');clr(svg);const S=DATA.bottleneck.sens.slice(0,7);
+    const W=460,rowh=26,pad=150,maxv=Math.max.apply(null,S.map(s=>s.delta_rate));
+    S.forEach((s,i)=>{const y=i*rowh+8;const w=(s.delta_rate/maxv)*(W-pad-20);
+      el('text',{x:pad-8,y:y+12,fill:P.soft,'font-size':10,'text-anchor':'end','font-family':'var(--sans)'},svg).textContent=s.capacity.replace(/_/g,' ');
+      el('rect',{x:pad,y:y+3,width:Math.max(1,w),height:15,rx:3,fill:i===0?P.terra:mixHex(P.gold,P.panel2,0.15)},svg);
+      el('text',{x:pad+w+6,y:y+14,fill:P.faint,'font-size':9,'font-family':'var(--sans)'},svg).textContent='+'+Math.round(s.delta_rate*100)+'pts';});
+  }
+  function diagnose(){mcChart();attribution();tornado();document.getElementById('bnLabel').textContent=DATA.bottleneck.label;}
+
+  // ---------- prescription ----------
+  function prescription(){
+    const rx=DATA.rx;
+    document.getElementById('rxHyp').textContent=rx.hypothesis;
+    document.getElementById('rxDevices').innerHTML=rx.devices.map(d=>`<span class="devchip"><span>${d.name}</span><span class="use ${d.use.includes('train')?'train':''}">${d.use.replace('_','+')}</span></span>`).join('');
+    document.getElementById('rxTests').innerHTML=rx.tests.map(t=>`<span class="tag">${t.replace(/_/g,' ')}</span>`).join('');
+    document.getElementById('cxTask').innerHTML=rx.constraints.task.map(t=>`<div class="tag" style="display:block;margin-top:6px">${t}</div>`).join('');
+    document.getElementById('cxEnv').innerHTML=rx.constraints.environment.map(t=>`<div class="tag" style="display:block;margin-top:6px">${t}</div>`).join('');
+    document.getElementById('cxInd').innerHTML=rx.constraints.individual.map(t=>`<div class="tag" style="display:block;margin-top:6px">${t}</div>`).join('');
+    document.getElementById('rxAdapt').textContent=`+${rx.adapt.delta_mu} pts on ${rx.adapt.capacity.replace(/_/g,' ')} over ${rx.adapt.weeks} weeks`;
+    document.getElementById('rxTransfer').textContent=rx.transfer;
+  }
+
+  // ---------- loop ----------
+  function loopView(){
+    const L=DATA.loop;
+    animateNum(document.getElementById('r0'),L.baseline.realized_rate);
+    animateNum(document.getElementById('r1'),L.post.realized_rate);
+    document.getElementById('dR').textContent='+'+Math.round(L.delta_realized*100)+' pts';
+    document.getElementById('b0').textContent=L.baseline.bottleneck_label;
+    document.getElementById('b1').textContent=L.post.bottleneck_label;
+    document.getElementById('resolvePill').innerHTML=L.resolved
+      ?'<span class="pill" style="border-color:var(--green);color:var(--green)">bottleneck cleared</span>'
+      :'<span class="pill warn">bottleneck persists — extend block</span>';
+  }
+  function animateNum(node,val){if(reduce){node.textContent=pct(val);return;}let s=null;
+    function st(ts){if(!s)s=ts;const p=Math.min(1,(ts-s)/900);node.textContent=Math.round(val*100*p)+'%';if(p<1)requestAnimationFrame(st);}requestAnimationFrame(st);}
+
+  // ---------- synergy graph ----------
+  function synergy(){
+    const P=palette(),svg=document.getElementById('synergy');clr(svg);const W=460,H=380,cx0=W/2,cy0=H/2,R=140;
+    const ids=[...new Set(DATA.scn_players.filter(s=>s.team==='attack').map(s=>s.id).concat(DATA.edges.flatMap(e=>[e.a,e.b])))];
+    const uni=[...new Set(ids)];const pos={};
+    uni.forEach((id,i)=>{const a=-Math.PI/2+i*2*Math.PI/uni.length;pos[id]={x:cx0+R*Math.cos(a),y:cy0+R*Math.sin(a)};});
+    DATA.edges.forEach(e=>{if(!pos[e.a]||!pos[e.b])return;
+      el('line',{x1:pos[e.a].x,y1:pos[e.a].y,x2:pos[e.b].x,y2:pos[e.b].y,stroke:mixHex(P.petrol,P.bg,0.15),
+        'stroke-width':1+e.weight*6,'stroke-linecap':'round',opacity:.55},svg);});
+    uni.forEach(id=>{const p=DATA.players.find(x=>x.id===id);gem(svg,pos[id].x,pos[id].y,13,id===DATA.carrier?P.gold:P.terra,P,false);
+      el('text',{x:pos[id].x,y:pos[id].y-20,fill:P.ink,'font-size':10,'text-anchor':'middle','font-weight':600,'font-family':'var(--sans)'},svg).textContent=p?p.name.split(' ')[0]:id;});
+  }
+  function squad(){
+    const rows=[...DATA.players].sort((a,b)=>b.overall-a.overall);
+    document.getElementById('squad').innerHTML=`<thead><tr><th>Player</th><th>Role</th><th>Archetype</th><th style="text-align:right">Index</th></tr></thead><tbody>${rows.map(p=>`<tr><td><b>${p.name}</b></td><td>${p.role}</td><td class="muted">${p.arch.replace('_',' ')}</td><td style="text-align:right"><b style="color:var(--gold)">${p.overall}</b></td></tr>`).join('')}</tbody>`;
+  }
+
+  function foot(){
+    document.getElementById('foot').innerHTML=`<div style="border-top:1px solid var(--border);padding-top:22px">
+      <b>Methodology.</b> Proof-of-concept on synthetic data shaped by the HPX Performance Lab device menu (8 groups, 35 instruments).
+      Players are Gaussian capacity vectors (population mean 50, sd 15); the affordance funnel gates each action through logistic perceive/realize and a softmax selection; Monte Carlo over ${DATA.n_trials.toLocaleString()} seeded trials.
+      All formulas are transparent and versioned. Contract v1.0.0 · engine (Python) + web simulator (React) share one frozen schema.</div>`;
+  }
+
+  // ---------- theme ----------
+  function setTheme(t){root.setAttribute('data-theme',t);localStorage.setItem('hpx-theme',t);renderThemed();}
+  function currentTheme(){return root.getAttribute('data-theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');}
+  document.getElementById('theme').onclick=()=>setTheme(currentTheme()==='dark'?'light':'dark');
+  const saved=localStorage.getItem('hpx-theme');if(saved)root.setAttribute('data-theme',saved);
+
+  function renderThemed(){buildMesh();drawMesh(1);emblem();
+    document.querySelectorAll('.mini').forEach(sv=>{const p=DATA.players.find(x=>x.id===sv.dataset.mid);radar(sv,p.g,120);});
+    const active=document.querySelector('.pcard.active');feature(active?active.dataset.id:DATA.carrier);
+    pitch();if(selLane)laneDetail(DATA.lanes.find(l=>l.id===selLane));diagnose();synergy();}
+
+  // nav
+  document.querySelectorAll('.navlink').forEach(b=>b.onclick=()=>{const map={model:'model',moment:'moment',diagnose:'diagnose',prescribe:'prescribe',team:'team'};
+    const t=document.getElementById(map[b.dataset.to]||b.dataset.to);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'});});
+
+  // init
+  hero();players();laneList();pitch();
+  const first=DATA.lanes.find(l=>l.exists&&l.color!=='red')||DATA.lanes[0];selLane=first.id;laneDetail(first);highlightRow(first.id);pitch();
+  diagnose();prescription();loopView();synergy();squad();foot();emblem();animateMesh();
+})();
+</script>
