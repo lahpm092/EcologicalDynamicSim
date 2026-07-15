@@ -1,32 +1,50 @@
+/* Sepia Atlas design tokens — see /DESIGN.md (authoritative). Warm parchment + low-poly. */
 :root {
-  --bg: #f7f8fa;
-  --panel: #ffffff;
-  --border: #e3e6eb;
-  --text: #1c2330;
-  --muted: #667085;
-  --accent: #3b6fd4;
-  --attack: #3b6fd4;
-  --defense: #e5484d;
-  /* affordance lanes */
-  --lane-green: #2f9e44;
-  --lane-yellow: #e8a33d;
-  --lane-red: #e5484d;
-  --shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+  --bg: #efe6d6;
+  --bg-2: #e7dac4;
+  --panel: #f5eee1;
+  --panel-2: #eadcc5;
+  --border: #d8c6a8;
+  --ink: #2e2416;
+  --ink-soft: #6b583e;
+  --ink-faint: #9a876b;
+
+  --terracotta: #b4552d;
+  --petrol: #2c5a5a;
+  --gold: #c08a2d;
+  --indigo: #3d3a5c;
+
+  --attack: var(--terracotta);
+  --defense: var(--petrol);
+  --accent: var(--terracotta);
+
+  --lane-green: #5c7a3a;
+  --lane-yellow: #c0912f;
+  --lane-red: #a63e28;
+
+  --shadow: 0 6px 20px rgba(74, 59, 39, 0.14);
+  --hair: 1px solid var(--border);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0f1319;
-  --panel: #161b24;
-  --border: #262d3a;
-  --text: #e8ecf3;
-  --muted: #93a1b5;
-  --accent: #6ea0ff;
-  --attack: #6ea0ff;
-  --defense: #ff6b70;
-  --lane-green: #51cf66;
-  --lane-yellow: #ffc861;
-  --lane-red: #ff6b70;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --bg: #241c13;
+  --bg-2: #2e2418;
+  --panel: #332818;
+  --panel-2: #3c2f1e;
+  --border: #4a3b27;
+  --ink: #f1e7d5;
+  --ink-soft: #c9b896;
+  --ink-faint: #8a7758;
+
+  --attack: #d46b4e;
+  --defense: #6fa3a3;
+  --accent: #d46b4e;
+
+  --lane-green: #8fb05c;
+  --lane-yellow: #e0b454;
+  --lane-red: #d46b4e;
+
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
   color-scheme: dark;
 }
 
@@ -34,17 +52,22 @@
 html, body, #root { height: 100%; margin: 0; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  background: var(--bg); color: var(--text);
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--ink);
 }
-.app { display: grid; grid-template-columns: 220px 1fr; height: 100vh; }
-.nav { background: var(--panel); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
-.nav h1 { font-size: 15px; margin: 4px 8px 16px; }
-.nav button { text-align: left; padding: 10px 12px; border-radius: 8px; border: none; background: transparent; color: var(--text); cursor: pointer; font-size: 14px; }
-.nav button.active { background: var(--accent); color: #fff; }
+h1, h2, h3 { font-family: "Fraunces", "Newsreader", Georgia, "Times New Roman", serif; font-weight: 550; letter-spacing: -0.01em; }
+
+.app { display: grid; grid-template-columns: 232px 1fr; height: 100vh; }
+.nav { background: var(--panel); border-right: var(--hair); padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; }
+.nav h1 { font-size: 17px; margin: 4px 8px 20px; }
+.nav button { text-align: left; padding: 10px 12px; border-radius: 10px; border: none; background: transparent; color: var(--ink); cursor: pointer; font-size: 14px; transition: background 220ms ease; }
+.nav button:hover { background: var(--panel-2); }
+.nav button.active { background: var(--terracotta); color: #f7efe3; }
 .nav .spacer { flex: 1; }
-.badge { font-size: 11px; color: var(--muted); padding: 6px 8px; }
-.content { padding: 24px 28px; overflow: auto; }
-.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
-.tile { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-.tile .k { font-size: 12px; color: var(--muted); }
-.tile .v { font-size: 26px; font-weight: 600; }
+.badge { font-size: 11px; color: var(--ink-faint); padding: 6px 8px; }
+.content { padding: 28px 32px; overflow: auto; }
+.panel { background: var(--panel); border: var(--hair); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+.tile { background: var(--panel); border: var(--hair); border-radius: 12px; padding: 14px 16px; }
+.tile .k { font-size: 12px; color: var(--ink-soft); }
+.tile .v { font-size: 28px; font-weight: 600; }

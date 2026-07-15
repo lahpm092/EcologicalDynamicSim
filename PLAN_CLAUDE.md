@@ -5,6 +5,17 @@
 > parallel and never touches `engine/`. The only thing between you is `contract/` — already authored
 > and frozen (v1.0.0). Read `contract/CONTRACT.md` + `contract/enums.md` first.
 
+## Role: lead + integrator (git)
+
+You own `main`, `contract/`, `engine/`, and design authority (`DESIGN.md`). Codex works on `codex/*`
+branches and opens PRs for your review.
+- Commit your engine work directly to `main` (or short `engine/*` branches you self-merge).
+- **Review Codex PRs**: check the branch diff against `codex/PLAN_CODEX.md` + `DESIGN.md`, verify it
+  touches only `codex/`, run its build/screenshots when feasible, comment, then merge into `main`.
+  Use `/code-review` on the branch diff for substantive PRs.
+- Keep the frozen contract green: `python3 contract/validate_fixtures.py` must stay ✅ across merges.
+- Any contract change is additive + version-bumped in `CONTRACT.md`, with regenerated fixtures.
+
 ## Mission
 
 A transparent, testable engine that models soccer players as vectors of capacity distributions,
@@ -68,13 +79,25 @@ Also: `engine/pyproject.toml` (package `hpx_sim`, deps: numpy; dev: pytest, json
 - **E6 — CLA + closed loop.** `cla/*` rule library (extend beyond the reference's 6 rules to cover
   each primary capacity/stage), `loop/closed_loop.py` (dose-response + `responder_rate` + regenerate
   consistent signals via the inverse measurement model, re-sim, ΔR, `resolved`).
-- **E7 — CLI + IO + tests (+ stretch FastAPI).** `io/contract.py` validates every write against
-  `contract/schemas`. Wire all subcommands. Tests below.
+- **E7 — individualized plans + team analytics (client value).** `cla/team.py`:
+  run the full pipeline **for every player** → a per-player **development plan** (baseline realized
+  rate, ranked bottlenecks, prescription block, device schedule, projected ΔR) and a **team report**
+  (best XI / role fit from capacity–role match, on-ball vs off-ball strengths, synergy-driven
+  pairings, squad-wide risk flags, and "who to train on what" priorities). Emit additive artifacts
+  `player_plan.json` (array) + `team_report.json` with schemas added to `contract/` as **v1.1.0**
+  (additive, backward-compatible; regenerate fixtures + bump `CONTRACT.md`). These power the
+  whole-team tracking the client cares about.
+- **E8 — CLI + IO + tests + FastAPI.** `io/contract.py` validates every write against
+  `contract/schemas` (reuse the dependency-free validator pattern from `contract/validate_fixtures.py`
+  — numpy + stdlib only, no `jsonschema`/`pip` needed). Wire all subcommands. FastAPI `server.py`
+  exposing `/roster /scenario /simulate /prescribe /loop /team-report` for live UI use. Tests below.
 
 ## CLI (`python -m hpx_sim.cli <cmd>`)
 
-`gen-data` · `scenario` · `mc` · `bottleneck` · `prescribe` · `loop` — each `--seed`, `--out DIR`
-(default `engine/artifacts/`), writing schema-valid JSON. `loop` prints `R0 → R1  ΔR=…` to stdout.
+`gen-data` · `scenario` · `mc` · `bottleneck` · `prescribe` · `loop` · `team-report` · `all` — each
+`--seed`, `--out DIR` (default `engine/artifacts/`), writing schema-valid JSON. `loop` prints
+`R0 → R1  ΔR=…`; `all` runs the whole pipeline end-to-end for the demo; `team-report` writes
+`player_plan.json` + `team_report.json`.
 
 ## Verification (must pass)
 

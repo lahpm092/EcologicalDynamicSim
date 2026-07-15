@@ -7,6 +7,32 @@
 > already copied into `webapp/public/fixtures/`. When the engine later exports real artifacts, they
 > have the identical shape, so integration is a one-line data-source switch.
 
+## Collaboration & git — READ FIRST
+
+Claude is the **lead/integrator** and reviews your work. You do **not** commit to `main`.
+
+1. Branch per unit of work: `codex/w1-scaffold`, `codex/w2-roster`, `codex/w3-scenario`, … off `main`.
+2. Commit early and often on your branch with clear messages. Keep each branch focused (one screen /
+   concern) so review is fast.
+3. When a branch is ready, **open it for review** as a PR:
+   - If a GitHub remote exists: `gh pr create --base main --head <branch> --title … --body …`.
+   - If no remote yet (local-only repo): finish the branch, add a short `codex/REVIEW-<branch>.md`
+     note (what changed, how to run, where screenshots are) and leave the branch un-merged. Claude
+     reviews the branch diff and merges into `main`.
+4. **Do not merge your own PRs.** Claude reviews, comments, and merges. Address feedback on the same branch.
+5. Never rebase/force-push `main`; never touch `engine/` or `contract/` (both read-only for you).
+6. After a branch merges, re-sync `main` and branch again for the next unit.
+
+## Visual bar — this is graded (see `/DESIGN.md`)
+
+The client-facing quality of these screens is **the** deliverable. Build to the **"Sepia Atlas"**
+system in `/DESIGN.md`: warm parchment/sepia ground (never white/black surfaces), **low-poly faceted**
+geometry (players are faceted gems, radar is a faceted polygon, pitch is subtly triangulated, lanes
+are tapered polygons), editorial **serif** headings + tabular-num data type. Load the **`dataviz`**
+and **`artifact-design`** skills before writing any chart/screen. The token file
+`src/styles/tokens.css` already carries the sepia palette — extend it, don't fight it. Target: a
+performance director demoing to a club owner. A generic admin dashboard is a fail.
+
 ## Mission
 
 A polished, single-page desktop simulator with five screens that make the ecological-dynamics model
@@ -82,12 +108,16 @@ toggle, left-nav shell. Everything else builds on this.
   before/after (with `resolved` badge), and the `capacity_change` before→after bar. A "Run cycle"
   button animates baseline → post.
 
-## Design bar
+## Design execution (per `/DESIGN.md`)
 
-Before writing chart/pitch/tile code, load the **`dataviz`** skill (color, legends, tornado, stat
-tiles) and the **`artifact-design`** fundamentals. Keep the lane palette accessible in both themes;
-green/yellow/red must stay distinguishable for color-vision deficiency (pair color with
-icon/label/position, not color alone).
+Signature moves to actually implement (not optional polish):
+- `<LowPolyBackdrop/>` — faint triangulated parchment mesh behind every screen.
+- Pitch: subtly triangulated field; players as **faceted gems** (attack terracotta, defense petrol,
+  carrier gold-haloed); lanes as **tapered polygons** colored by state, faint/dashed when `exists:false`.
+- Radar as a **faceted polygon** with a translucent ±σ facet ring.
+- Tornado + distribution bars in the mineral palette; hero numbers in gold, tabular nums.
+- Calm editorial motion (200–320ms eases, staggered reveals). Both light + "aged" dark themes.
+- Lane state always carried by color **and** icon/label/order (color-vision safe).
 
 ## Acceptance criteria
 

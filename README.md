@@ -16,6 +16,11 @@ Proof-of-concept on **synthetic data**. Formulas are transparent; assumptions ar
 | `engine/` | **Claude** | headless simulation engine, emits JSON artifacts | Python | `PLAN_CLAUDE.md` |
 | `codex/webapp/` | **Codex** | desktop web app, 5 screens | React + TS | `codex/PLAN_CODEX.md` |
 | `contract/` | shared, **frozen** | JSON Schemas + golden fixtures + semantics | — | `contract/CONTRACT.md` |
+| `DESIGN.md` | shared | "Sepia Atlas" design system (sepia + low-poly) both agents build to | — | `DESIGN.md` |
+
+**Collaboration (git):** Claude leads and owns `main`. Codex works on `codex/*` branches and opens
+PRs; Claude reviews the diff (must touch only `codex/`), then merges. Contract stays green
+(`python3 contract/validate_fixtures.py`) across every merge.
 
 **The seam.** The two agents share only `contract/` (frozen v1.0.0). Codex builds the whole UI
 against `contract/fixtures/*.json`; the engine is tested to emit those same shapes. Neither agent
