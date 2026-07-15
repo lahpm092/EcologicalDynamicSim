@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/bottleneck",
+  "title": "Bottleneck",
+  "description": "Diagnosis of what most limits a player's realized affordance rate in a condition.",
+  "type": "object",
+  "required": ["scenario_id", "player_id", "condition_label", "stage_attribution", "capacity_sensitivity", "label", "primary_stage", "primary_capacity"],
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": { "type": "string" },
+    "player_id": { "type": "string" },
+    "condition_label": { "type": "string" },
+    "stage_attribution": {
+      "type": "object",
+      "required": ["perceive", "select", "realize"],
+      "additionalProperties": false,
+      "properties": {
+        "perceive": { "type": "number", "minimum": 0, "maximum": 1 },
+        "select": { "type": "number", "minimum": 0, "maximum": 1 },
+        "realize": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "capacity_sensitivity": {
+      "type": "array",
+      "description": "ranked +1 sigma counterfactual uplift per capacity (tornado)",
+      "items": {
+        "type": "object",
+        "required": ["capacity", "delta_rate"],
+        "additionalProperties": false,
+        "properties": {
+          "capacity": { "type": "string" },
+          "delta_rate": { "type": "number", "description": "change in realized rate for +1 sigma on this capacity" }
+        }
+      }
+    },
+    "primary_stage": { "type": "string", "enum": ["perceive", "select", "realize"] },
+    "primary_capacity": { "type": "string" },
+    "severity": { "type": "number", "minimum": 0, "maximum": 1 },
+    "label": { "type": "string", "description": "human-readable, e.g. 'Perception-limited: visuomotor reaction under high press'" }
+  }
+}

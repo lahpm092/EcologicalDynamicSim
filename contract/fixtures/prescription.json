@@ -1,0 +1,45 @@
+{
+  "id": "rx_p01_first_touch",
+  "player_id": "p01",
+  "bottleneck_label": "Execution-limited: first_touch under high press",
+  "hypothesis": "Raising first_touch will lift realized progression rate in tight lanes under high press by moving the realize stage past its current gate.",
+  "constraints": {
+    "task": [
+      "directional first-touch out of pressure (2-touch)",
+      "receive-on-the-half-turn constraint"
+    ],
+    "environment": [
+      "weighted/variable service under a closing defender",
+      "reduced control zone"
+    ],
+    "individual": [
+      "representative first-touch reps with high-speed video feedback"
+    ]
+  },
+  "devices": [
+    {
+      "device_id": "highspeed_cam",
+      "use": "measure_train"
+    },
+    {
+      "device_id": "xsens_mvn",
+      "use": "measure"
+    },
+    {
+      "device_id": "dartfish_hudl",
+      "use": "measure"
+    }
+  ],
+  "tests": [
+    "first_touch_error_cm",
+    "gesture_timing_ms",
+    "sim_realized_rate"
+  ],
+  "expected_adaptation": {
+    "capacity": "first_touch",
+    "delta_mu": 12.0,
+    "weeks": 6,
+    "responder_rate": 0.8
+  },
+  "transfer_check": "Re-run the 4v3 high-press Monte Carlo with the updated vector and confirm realized affordance rate rises; verify transfer in a representative small-sided rep, not only the isolated device test."
+}

@@ -1,0 +1,172 @@
+{
+  "scenario_id": "scn_4v3_baseline",
+  "carrier_id": "p01",
+  "lanes": [
+    {
+      "id": "l1",
+      "type": "line_splitting_pass",
+      "from": "p01",
+      "to": "p05",
+      "cooperative": false,
+      "exists": true,
+      "difficulty": 0.527,
+      "p_perc": 0.796,
+      "p_sel": 0.147,
+      "p_real": 0.434,
+      "S": 0.345,
+      "color": "yellow",
+      "geometry": {
+        "x1": 20.0,
+        "y1": 15.0,
+        "x2": 28.5,
+        "y2": 20.0
+      }
+    },
+    {
+      "id": "l2",
+      "type": "line_splitting_pass",
+      "from": "p01",
+      "to": "p08",
+      "cooperative": false,
+      "exists": true,
+      "difficulty": 0.408,
+      "p_perc": 0.823,
+      "p_sel": 0.18,
+      "p_real": 0.484,
+      "S": 0.398,
+      "color": "yellow",
+      "geometry": {
+        "x1": 20.0,
+        "y1": 15.0,
+        "x2": 27.0,
+        "y2": 10.0
+      }
+    },
+    {
+      "id": "l3",
+      "type": "through_ball_timing_run",
+      "from": "p01",
+      "to": "p05",
+      "cooperative": true,
+      "exists": true,
+      "difficulty": 0.669,
+      "p_perc": 0.802,
+      "p_sel": 0.148,
+      "p_real": 0.425,
+      "S": 0.341,
+      "color": "yellow",
+      "geometry": {
+        "x1": 20.0,
+        "y1": 15.0,
+        "x2": 31.5,
+        "y2": 20.0
+      }
+    },
+    {
+      "id": "l4",
+      "type": "switch_of_play",
+      "from": "p01",
+      "to": "p02",
+      "cooperative": false,
+      "exists": true,
+      "difficulty": 0.19,
+      "p_perc": 0.892,
+      "p_sel": 0.138,
+      "p_real": 0.525,
+      "S": 0.468,
+      "color": "yellow",
+      "geometry": {
+        "x1": 20.0,
+        "y1": 15.0,
+        "x2": 24.0,
+        "y2": 26.0
+      }
+    },
+    {
+      "id": "l5",
+      "type": "one_v_one_dribble",
+      "from": "p01",
+      "to": null,
+      "cooperative": false,
+      "exists": false,
+      "difficulty": 0.855,
+      "p_perc": 0.0,
+      "p_sel": 0.0,
+      "p_real": 0.0,
+      "S": 0.0,
+      "color": "red",
+      "geometry": {
+        "x1": 20.0,
+        "y1": 15.0,
+        "x2": 26.0,
+        "y2": 16.0
+      }
+    },
+    {
+      "id": "l6",
+      "type": "give_and_go",
+      "from": "p01",
+      "to": "p08",
+      "cooperative": true,
+      "exists": true,
+      "difficulty": 0.408,
+      "p_perc": 0.823,
+      "p_sel": 0.177,
+      "p_real": 0.513,
+      "S": 0.422,
+      "color": "yellow",
+      "geometry": {
+        "x1": 20.0,
+        "y1": 15.0,
+        "x2": 27.0,
+        "y2": 10.0
+      }
+    },
+    {
+      "id": "l7",
+      "type": "driving_run_into_space",
+      "from": "p01",
+      "to": null,
+      "cooperative": false,
+      "exists": true,
+      "difficulty": 0.717,
+      "p_perc": 0.745,
+      "p_sel": 0.097,
+      "p_real": 0.316,
+      "S": 0.235,
+      "color": "red",
+      "geometry": {
+        "x1": 20.0,
+        "y1": 15.0,
+        "x2": 29.0,
+        "y2": 13.0
+      }
+    },
+    {
+      "id": "l8",
+      "type": "hold_retain",
+      "from": "p01",
+      "to": null,
+      "cooperative": false,
+      "exists": true,
+      "difficulty": 0.1,
+      "p_perc": 0.905,
+      "p_sel": 0.113,
+      "p_real": 0.808,
+      "S": 0.731,
+      "color": "green",
+      "geometry": {
+        "x1": 20.0,
+        "y1": 15.0,
+        "x2": 18.0,
+        "y2": 15.0
+      }
+    }
+  ],
+  "kpis": {
+    "realized_affordance_rate": 0.335,
+    "progression_prob": 0.289,
+    "turnover_risk": 0.303,
+    "best_lane_id": "l8"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "scenario_id": "scn_4v3_baseline",
+  "player_id": "p01",
+  "condition_label": "high press",
+  "stage_attribution": {
+    "perceive": 0.0,
+    "select": 0.248,
+    "realize": 0.752
+  },
+  "capacity_sensitivity": [
+    {
+      "capacity": "first_touch",
+      "delta_rate": 0.0604
+    },
+    {
+      "capacity": "acceleration",
+      "delta_rate": 0.052
+    },
+    {
+      "capacity": "cod_agility",
+      "delta_rate": 0.0513
+    },
+    {
+      "capacity": "execution_fidelity",
+      "delta_rate": 0.0436
+    },
+    {
+      "capacity": "visual_reaction",
+      "delta_rate": 0.0263
+    },
+    {
+      "capacity": "max_force",
+      "delta_rate": 0.0189
+    },
+    {
+      "capacity": "mot_tracking",
+      "delta_rate": 0.0186
+    },
+    {
+      "capacity": "anticipation",
+      "delta_rate": 0.0147
+    },
+    {
+      "capacity": "power_rsi",
+      "delta_rate": 0.0102
+    },
+    {
+      "capacity": "bilateral_symmetry",
+      "delta_rate": 0.01
+    },
+    {
+      "capacity": "scan_frequency",
+      "delta_rate": 0.0088
+    },
+    {
+      "capacity": "quiet_eye",
+      "delta_rate": 0.0
+    }
+  ],
+  "primary_stage": "realize",
+  "primary_capacity": "first_touch",
+  "severity": 0.812,
+  "label": "Execution-limited: first_touch under high press"
+}

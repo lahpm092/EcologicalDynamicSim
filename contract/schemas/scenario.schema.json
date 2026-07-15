@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/scenario",
+  "title": "Scenario",
+  "description": "A soccer 4v3 micro-scenario snapshot on a top-down pitch (meters, origin bottom-left).",
+  "type": "object",
+  "required": ["id", "name", "pitch", "progression_line", "players", "ball", "constraints"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "pitch": {
+      "type": "object",
+      "required": ["length", "width"],
+      "additionalProperties": false,
+      "properties": {
+        "length": { "type": "number" },
+        "width": { "type": "number" }
+      }
+    },
+    "progression_line": { "type": "number", "description": "x (length axis) a ball must cross to count as progression" },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "team", "role", "x", "y", "vx", "vy"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "matches roster player id for attackers" },
+          "team": { "type": "string", "enum": ["attack", "defense"] },
+          "role": { "type": "string", "enum": ["ST", "AM", "W", "CM", "DM", "FB", "CB"] },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "vx": { "type": "number" },
+          "vy": { "type": "number" },
+          "has_ball": { "type": "boolean" }
+        }
+      }
+    },
+    "ball": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "carrier_id": { "type": ["string", "null"] }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["pitch_length", "pitch_width", "numeric_relation", "press_intensity", "target_rule", "fatigue_precondition", "ball_speed"],
+      "additionalProperties": false,
+      "properties": {
+        "pitch_length": { "type": "number" },
+        "pitch_width": { "type": "number" },
+        "numeric_relation": { "type": "string", "enum": ["4v3", "4v4", "3v3", "3v2"] },
+        "press_intensity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "target_rule": { "type": "string", "enum": ["progress_line", "central_lane_only", "two_touch", "switch_required"] },
+        "fatigue_precondition": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ball_speed": { "type": "number" }
+      }
+    }
+  }
+}

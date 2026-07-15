@@ -1,0 +1,26 @@
+{
+  "player_id": "p01",
+  "scenario_id": "scn_4v3_baseline",
+  "condition_label": "high press",
+  "prescription_id": "rx_p01_first_touch",
+  "baseline": {
+    "realized_rate": 0.388,
+    "bottleneck_label": "Execution-limited: first_touch under high press",
+    "primary_stage": "realize",
+    "primary_capacity": "first_touch"
+  },
+  "post": {
+    "realized_rate": 0.419,
+    "bottleneck_label": "Execution-limited: first_touch under high press",
+    "primary_stage": "realize",
+    "primary_capacity": "first_touch"
+  },
+  "delta_realized": 0.032,
+  "resolved": false,
+  "capacity_change": {
+    "first_touch": {
+      "before_mu": 55.5,
+      "after_mu": 65.1
+    }
+  }
+}

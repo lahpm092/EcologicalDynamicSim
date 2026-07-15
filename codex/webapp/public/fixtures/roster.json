@@ -1,0 +1,1486 @@
+{
+  "version": "1.0.0",
+  "seed": 20260715,
+  "players": [
+    {
+      "id": "p01",
+      "name": "Nadia Okafor",
+      "archetype": "perceptor",
+      "role": "AM",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 77.5,
+          "sigma": 8.0
+        },
+        "mot_tracking": {
+          "mu": 65.8,
+          "sigma": 8.8
+        },
+        "anticipation": {
+          "mu": 62.6,
+          "sigma": 8.6
+        },
+        "quiet_eye": {
+          "mu": 68.0,
+          "sigma": 9.2
+        },
+        "scan_frequency": {
+          "mu": 73.5,
+          "sigma": 6.7
+        },
+        "decision_speed": {
+          "mu": 61.2,
+          "sigma": 6.9
+        },
+        "decision_quality": {
+          "mu": 68.8,
+          "sigma": 7.2
+        },
+        "option_generation": {
+          "mu": 58.5,
+          "sigma": 5.2
+        },
+        "acceleration": {
+          "mu": 49.9,
+          "sigma": 5.9
+        },
+        "max_speed": {
+          "mu": 45.6,
+          "sigma": 8.8
+        },
+        "cod_agility": {
+          "mu": 49.1,
+          "sigma": 7.2
+        },
+        "repeated_sprint": {
+          "mu": 50.6,
+          "sigma": 6.4
+        },
+        "power_rsi": {
+          "mu": 44.7,
+          "sigma": 5.9
+        },
+        "max_force": {
+          "mu": 44.0,
+          "sigma": 7.3
+        },
+        "eccentric_strength": {
+          "mu": 47.2,
+          "sigma": 5.1
+        },
+        "fv_balance": {
+          "mu": 47.0,
+          "sigma": 5.5
+        },
+        "execution_fidelity": {
+          "mu": 50.7,
+          "sigma": 5.6
+        },
+        "coordination_var": {
+          "mu": 47.5,
+          "sigma": 5.6
+        },
+        "bilateral_symmetry": {
+          "mu": 56.6,
+          "sigma": 5.8
+        },
+        "first_touch": {
+          "mu": 55.5,
+          "sigma": 6.3
+        },
+        "vo2max": {
+          "mu": 53.0,
+          "sigma": 6.4
+        },
+        "lactate_threshold": {
+          "mu": 49.8,
+          "sigma": 5.8
+        },
+        "running_economy": {
+          "mu": 48.7,
+          "sigma": 6.1
+        },
+        "fatigue_resistance": {
+          "mu": 45.6,
+          "sigma": 6.4
+        },
+        "hrv_readiness": {
+          "mu": 50.4,
+          "sigma": 9.0
+        },
+        "tissue_integrity": {
+          "mu": 49.3,
+          "sigma": 8.2
+        },
+        "load_tolerance": {
+          "mu": 50.6,
+          "sigma": 9.2
+        }
+      }
+    },
+    {
+      "id": "p02",
+      "name": "Th\u00e9o Marchand",
+      "archetype": "athlete",
+      "role": "W",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 40.5,
+          "sigma": 9.4
+        },
+        "mot_tracking": {
+          "mu": 44.4,
+          "sigma": 8.5
+        },
+        "anticipation": {
+          "mu": 45.9,
+          "sigma": 9.5
+        },
+        "quiet_eye": {
+          "mu": 46.9,
+          "sigma": 8.1
+        },
+        "scan_frequency": {
+          "mu": 43.2,
+          "sigma": 9.9
+        },
+        "decision_speed": {
+          "mu": 43.0,
+          "sigma": 7.1
+        },
+        "decision_quality": {
+          "mu": 51.5,
+          "sigma": 6.9
+        },
+        "option_generation": {
+          "mu": 51.2,
+          "sigma": 4.8
+        },
+        "acceleration": {
+          "mu": 72.5,
+          "sigma": 6.8
+        },
+        "max_speed": {
+          "mu": 71.2,
+          "sigma": 4.8
+        },
+        "cod_agility": {
+          "mu": 73.3,
+          "sigma": 7.5
+        },
+        "repeated_sprint": {
+          "mu": 66.8,
+          "sigma": 5.7
+        },
+        "power_rsi": {
+          "mu": 68.8,
+          "sigma": 4.7
+        },
+        "max_force": {
+          "mu": 63.4,
+          "sigma": 6.1
+        },
+        "eccentric_strength": {
+          "mu": 61.4,
+          "sigma": 4.7
+        },
+        "fv_balance": {
+          "mu": 57.5,
+          "sigma": 6.6
+        },
+        "execution_fidelity": {
+          "mu": 41.1,
+          "sigma": 3.5
+        },
+        "coordination_var": {
+          "mu": 43.5,
+          "sigma": 9.0
+        },
+        "bilateral_symmetry": {
+          "mu": 52.5,
+          "sigma": 6.9
+        },
+        "first_touch": {
+          "mu": 45.5,
+          "sigma": 5.0
+        },
+        "vo2max": {
+          "mu": 56.1,
+          "sigma": 3.6
+        },
+        "lactate_threshold": {
+          "mu": 58.6,
+          "sigma": 7.1
+        },
+        "running_economy": {
+          "mu": 55.7,
+          "sigma": 6.1
+        },
+        "fatigue_resistance": {
+          "mu": 53.7,
+          "sigma": 6.2
+        },
+        "hrv_readiness": {
+          "mu": 48.5,
+          "sigma": 9.6
+        },
+        "tissue_integrity": {
+          "mu": 49.0,
+          "sigma": 8.8
+        },
+        "load_tolerance": {
+          "mu": 49.4,
+          "sigma": 8.5
+        }
+      }
+    },
+    {
+      "id": "p03",
+      "name": "Ren Takahashi",
+      "archetype": "technician",
+      "role": "CM",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 56.9,
+          "sigma": 8.9
+        },
+        "mot_tracking": {
+          "mu": 57.3,
+          "sigma": 9.4
+        },
+        "anticipation": {
+          "mu": 51.8,
+          "sigma": 9.3
+        },
+        "quiet_eye": {
+          "mu": 55.6,
+          "sigma": 7.0
+        },
+        "scan_frequency": {
+          "mu": 56.9,
+          "sigma": 8.8
+        },
+        "decision_speed": {
+          "mu": 59.7,
+          "sigma": 6.7
+        },
+        "decision_quality": {
+          "mu": 57.2,
+          "sigma": 6.2
+        },
+        "option_generation": {
+          "mu": 57.5,
+          "sigma": 6.0
+        },
+        "acceleration": {
+          "mu": 44.6,
+          "sigma": 6.4
+        },
+        "max_speed": {
+          "mu": 43.9,
+          "sigma": 6.4
+        },
+        "cod_agility": {
+          "mu": 46.3,
+          "sigma": 7.0
+        },
+        "repeated_sprint": {
+          "mu": 47.6,
+          "sigma": 3.5
+        },
+        "power_rsi": {
+          "mu": 49.6,
+          "sigma": 6.4
+        },
+        "max_force": {
+          "mu": 45.3,
+          "sigma": 7.7
+        },
+        "eccentric_strength": {
+          "mu": 49.9,
+          "sigma": 6.7
+        },
+        "fv_balance": {
+          "mu": 46.2,
+          "sigma": 6.5
+        },
+        "execution_fidelity": {
+          "mu": 74.3,
+          "sigma": 5.9
+        },
+        "coordination_var": {
+          "mu": 66.3,
+          "sigma": 6.4
+        },
+        "bilateral_symmetry": {
+          "mu": 63.0,
+          "sigma": 6.2
+        },
+        "first_touch": {
+          "mu": 79.2,
+          "sigma": 6.3
+        },
+        "vo2max": {
+          "mu": 49.7,
+          "sigma": 4.3
+        },
+        "lactate_threshold": {
+          "mu": 46.1,
+          "sigma": 7.4
+        },
+        "running_economy": {
+          "mu": 49.9,
+          "sigma": 8.0
+        },
+        "fatigue_resistance": {
+          "mu": 55.0,
+          "sigma": 5.4
+        },
+        "hrv_readiness": {
+          "mu": 51.0,
+          "sigma": 8.9
+        },
+        "tissue_integrity": {
+          "mu": 57.5,
+          "sigma": 9.6
+        },
+        "load_tolerance": {
+          "mu": 54.0,
+          "sigma": 8.5
+        }
+      }
+    },
+    {
+      "id": "p04",
+      "name": "Beatriz Alvarez",
+      "archetype": "engine",
+      "role": "CM",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 42.8,
+          "sigma": 7.6
+        },
+        "mot_tracking": {
+          "mu": 44.7,
+          "sigma": 8.6
+        },
+        "anticipation": {
+          "mu": 52.9,
+          "sigma": 8.4
+        },
+        "quiet_eye": {
+          "mu": 48.8,
+          "sigma": 8.4
+        },
+        "scan_frequency": {
+          "mu": 46.9,
+          "sigma": 7.9
+        },
+        "decision_speed": {
+          "mu": 53.6,
+          "sigma": 6.4
+        },
+        "decision_quality": {
+          "mu": 48.6,
+          "sigma": 4.8
+        },
+        "option_generation": {
+          "mu": 55.9,
+          "sigma": 5.0
+        },
+        "acceleration": {
+          "mu": 54.9,
+          "sigma": 6.8
+        },
+        "max_speed": {
+          "mu": 56.8,
+          "sigma": 6.1
+        },
+        "cod_agility": {
+          "mu": 59.5,
+          "sigma": 5.7
+        },
+        "repeated_sprint": {
+          "mu": 68.6,
+          "sigma": 6.8
+        },
+        "power_rsi": {
+          "mu": 47.0,
+          "sigma": 5.1
+        },
+        "max_force": {
+          "mu": 47.2,
+          "sigma": 6.8
+        },
+        "eccentric_strength": {
+          "mu": 44.4,
+          "sigma": 6.8
+        },
+        "fv_balance": {
+          "mu": 43.3,
+          "sigma": 4.6
+        },
+        "execution_fidelity": {
+          "mu": 47.9,
+          "sigma": 5.3
+        },
+        "coordination_var": {
+          "mu": 42.7,
+          "sigma": 3.5
+        },
+        "bilateral_symmetry": {
+          "mu": 47.0,
+          "sigma": 5.7
+        },
+        "first_touch": {
+          "mu": 46.1,
+          "sigma": 6.2
+        },
+        "vo2max": {
+          "mu": 69.1,
+          "sigma": 5.4
+        },
+        "lactate_threshold": {
+          "mu": 75.4,
+          "sigma": 5.8
+        },
+        "running_economy": {
+          "mu": 69.8,
+          "sigma": 6.9
+        },
+        "fatigue_resistance": {
+          "mu": 81.0,
+          "sigma": 5.6
+        },
+        "hrv_readiness": {
+          "mu": 58.0,
+          "sigma": 7.7
+        },
+        "tissue_integrity": {
+          "mu": 57.7,
+          "sigma": 9.6
+        },
+        "load_tolerance": {
+          "mu": 58.6,
+          "sigma": 8.6
+        }
+      }
+    },
+    {
+      "id": "p05",
+      "name": "Kai Lindqvist",
+      "archetype": "fragile_elite",
+      "role": "ST",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 60.9,
+          "sigma": 7.3
+        },
+        "mot_tracking": {
+          "mu": 63.9,
+          "sigma": 8.1
+        },
+        "anticipation": {
+          "mu": 63.9,
+          "sigma": 8.1
+        },
+        "quiet_eye": {
+          "mu": 67.3,
+          "sigma": 8.3
+        },
+        "scan_frequency": {
+          "mu": 65.8,
+          "sigma": 5.8
+        },
+        "decision_speed": {
+          "mu": 58.8,
+          "sigma": 6.7
+        },
+        "decision_quality": {
+          "mu": 62.8,
+          "sigma": 6.7
+        },
+        "option_generation": {
+          "mu": 66.7,
+          "sigma": 5.3
+        },
+        "acceleration": {
+          "mu": 57.0,
+          "sigma": 6.4
+        },
+        "max_speed": {
+          "mu": 59.1,
+          "sigma": 5.6
+        },
+        "cod_agility": {
+          "mu": 62.0,
+          "sigma": 6.8
+        },
+        "repeated_sprint": {
+          "mu": 62.1,
+          "sigma": 4.0
+        },
+        "power_rsi": {
+          "mu": 55.0,
+          "sigma": 6.5
+        },
+        "max_force": {
+          "mu": 53.7,
+          "sigma": 7.1
+        },
+        "eccentric_strength": {
+          "mu": 56.5,
+          "sigma": 5.2
+        },
+        "fv_balance": {
+          "mu": 56.5,
+          "sigma": 6.2
+        },
+        "execution_fidelity": {
+          "mu": 70.1,
+          "sigma": 5.3
+        },
+        "coordination_var": {
+          "mu": 63.0,
+          "sigma": 6.9
+        },
+        "bilateral_symmetry": {
+          "mu": 67.4,
+          "sigma": 3.6
+        },
+        "first_touch": {
+          "mu": 64.0,
+          "sigma": 5.9
+        },
+        "vo2max": {
+          "mu": 44.6,
+          "sigma": 6.0
+        },
+        "lactate_threshold": {
+          "mu": 49.5,
+          "sigma": 5.5
+        },
+        "running_economy": {
+          "mu": 47.4,
+          "sigma": 7.2
+        },
+        "fatigue_resistance": {
+          "mu": 50.4,
+          "sigma": 5.7
+        },
+        "hrv_readiness": {
+          "mu": 25.8,
+          "sigma": 8.0
+        },
+        "tissue_integrity": {
+          "mu": 17.4,
+          "sigma": 7.1
+        },
+        "load_tolerance": {
+          "mu": 18.7,
+          "sigma": 8.0
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "name": "Marco Devlin",
+      "archetype": "balanced",
+      "role": "AM",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 53.1,
+          "sigma": 8.8
+        },
+        "mot_tracking": {
+          "mu": 54.1,
+          "sigma": 11.0
+        },
+        "anticipation": {
+          "mu": 50.5,
+          "sigma": 10.3
+        },
+        "quiet_eye": {
+          "mu": 55.5,
+          "sigma": 7.7
+        },
+        "scan_frequency": {
+          "mu": 56.3,
+          "sigma": 8.8
+        },
+        "decision_speed": {
+          "mu": 54.1,
+          "sigma": 6.6
+        },
+        "decision_quality": {
+          "mu": 53.2,
+          "sigma": 6.0
+        },
+        "option_generation": {
+          "mu": 56.5,
+          "sigma": 7.0
+        },
+        "acceleration": {
+          "mu": 54.1,
+          "sigma": 6.4
+        },
+        "max_speed": {
+          "mu": 54.2,
+          "sigma": 6.4
+        },
+        "cod_agility": {
+          "mu": 55.2,
+          "sigma": 6.9
+        },
+        "repeated_sprint": {
+          "mu": 53.7,
+          "sigma": 5.1
+        },
+        "power_rsi": {
+          "mu": 52.5,
+          "sigma": 6.2
+        },
+        "max_force": {
+          "mu": 56.3,
+          "sigma": 5.8
+        },
+        "eccentric_strength": {
+          "mu": 48.8,
+          "sigma": 8.3
+        },
+        "fv_balance": {
+          "mu": 53.5,
+          "sigma": 6.7
+        },
+        "execution_fidelity": {
+          "mu": 53.8,
+          "sigma": 7.4
+        },
+        "coordination_var": {
+          "mu": 56.0,
+          "sigma": 5.3
+        },
+        "bilateral_symmetry": {
+          "mu": 51.8,
+          "sigma": 5.9
+        },
+        "first_touch": {
+          "mu": 57.9,
+          "sigma": 6.5
+        },
+        "vo2max": {
+          "mu": 58.5,
+          "sigma": 6.1
+        },
+        "lactate_threshold": {
+          "mu": 55.5,
+          "sigma": 7.1
+        },
+        "running_economy": {
+          "mu": 55.1,
+          "sigma": 3.5
+        },
+        "fatigue_resistance": {
+          "mu": 55.4,
+          "sigma": 5.5
+        },
+        "hrv_readiness": {
+          "mu": 54.1,
+          "sigma": 9.4
+        },
+        "tissue_integrity": {
+          "mu": 56.5,
+          "sigma": 9.5
+        },
+        "load_tolerance": {
+          "mu": 48.4,
+          "sigma": 8.7
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "name": "Youssef Haddad",
+      "archetype": "connector",
+      "role": "DM",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 64.8,
+          "sigma": 10.0
+        },
+        "mot_tracking": {
+          "mu": 63.0,
+          "sigma": 5.5
+        },
+        "anticipation": {
+          "mu": 57.3,
+          "sigma": 8.3
+        },
+        "quiet_eye": {
+          "mu": 60.8,
+          "sigma": 7.2
+        },
+        "scan_frequency": {
+          "mu": 65.3,
+          "sigma": 9.9
+        },
+        "decision_speed": {
+          "mu": 61.5,
+          "sigma": 7.8
+        },
+        "decision_quality": {
+          "mu": 56.5,
+          "sigma": 5.5
+        },
+        "option_generation": {
+          "mu": 76.3,
+          "sigma": 6.2
+        },
+        "acceleration": {
+          "mu": 48.7,
+          "sigma": 3.9
+        },
+        "max_speed": {
+          "mu": 53.5,
+          "sigma": 7.7
+        },
+        "cod_agility": {
+          "mu": 52.7,
+          "sigma": 6.5
+        },
+        "repeated_sprint": {
+          "mu": 50.5,
+          "sigma": 3.5
+        },
+        "power_rsi": {
+          "mu": 46.6,
+          "sigma": 5.6
+        },
+        "max_force": {
+          "mu": 46.9,
+          "sigma": 6.0
+        },
+        "eccentric_strength": {
+          "mu": 46.6,
+          "sigma": 6.6
+        },
+        "fv_balance": {
+          "mu": 45.8,
+          "sigma": 5.1
+        },
+        "execution_fidelity": {
+          "mu": 59.5,
+          "sigma": 6.5
+        },
+        "coordination_var": {
+          "mu": 54.9,
+          "sigma": 6.1
+        },
+        "bilateral_symmetry": {
+          "mu": 58.0,
+          "sigma": 7.7
+        },
+        "first_touch": {
+          "mu": 60.3,
+          "sigma": 5.3
+        },
+        "vo2max": {
+          "mu": 53.2,
+          "sigma": 7.0
+        },
+        "lactate_threshold": {
+          "mu": 50.8,
+          "sigma": 6.8
+        },
+        "running_economy": {
+          "mu": 56.4,
+          "sigma": 6.6
+        },
+        "fatigue_resistance": {
+          "mu": 52.8,
+          "sigma": 5.8
+        },
+        "hrv_readiness": {
+          "mu": 57.5,
+          "sigma": 9.0
+        },
+        "tissue_integrity": {
+          "mu": 56.9,
+          "sigma": 8.4
+        },
+        "load_tolerance": {
+          "mu": 52.7,
+          "sigma": 7.9
+        }
+      }
+    },
+    {
+      "id": "p08",
+      "name": "Dylan Pierce",
+      "archetype": "poacher",
+      "role": "ST",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 58.2,
+          "sigma": 9.5
+        },
+        "mot_tracking": {
+          "mu": 61.8,
+          "sigma": 7.7
+        },
+        "anticipation": {
+          "mu": 65.4,
+          "sigma": 10.2
+        },
+        "quiet_eye": {
+          "mu": 57.3,
+          "sigma": 6.8
+        },
+        "scan_frequency": {
+          "mu": 63.4,
+          "sigma": 10.3
+        },
+        "decision_speed": {
+          "mu": 56.9,
+          "sigma": 6.1
+        },
+        "decision_quality": {
+          "mu": 49.6,
+          "sigma": 4.3
+        },
+        "option_generation": {
+          "mu": 54.5,
+          "sigma": 6.0
+        },
+        "acceleration": {
+          "mu": 72.0,
+          "sigma": 5.4
+        },
+        "max_speed": {
+          "mu": 63.9,
+          "sigma": 7.8
+        },
+        "cod_agility": {
+          "mu": 64.2,
+          "sigma": 4.6
+        },
+        "repeated_sprint": {
+          "mu": 59.5,
+          "sigma": 5.4
+        },
+        "power_rsi": {
+          "mu": 60.2,
+          "sigma": 6.9
+        },
+        "max_force": {
+          "mu": 60.9,
+          "sigma": 6.5
+        },
+        "eccentric_strength": {
+          "mu": 56.0,
+          "sigma": 7.0
+        },
+        "fv_balance": {
+          "mu": 54.7,
+          "sigma": 3.5
+        },
+        "execution_fidelity": {
+          "mu": 58.5,
+          "sigma": 6.4
+        },
+        "coordination_var": {
+          "mu": 48.9,
+          "sigma": 6.5
+        },
+        "bilateral_symmetry": {
+          "mu": 54.5,
+          "sigma": 8.4
+        },
+        "first_touch": {
+          "mu": 61.0,
+          "sigma": 6.3
+        },
+        "vo2max": {
+          "mu": 39.8,
+          "sigma": 5.6
+        },
+        "lactate_threshold": {
+          "mu": 46.0,
+          "sigma": 6.9
+        },
+        "running_economy": {
+          "mu": 41.7,
+          "sigma": 7.1
+        },
+        "fatigue_resistance": {
+          "mu": 42.0,
+          "sigma": 7.0
+        },
+        "hrv_readiness": {
+          "mu": 57.3,
+          "sigma": 10.2
+        },
+        "tissue_integrity": {
+          "mu": 51.9,
+          "sigma": 8.3
+        },
+        "load_tolerance": {
+          "mu": 50.3,
+          "sigma": 8.3
+        }
+      }
+    },
+    {
+      "id": "p09",
+      "name": "Ana Sokolova",
+      "archetype": "athlete",
+      "role": "FB",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 48.1,
+          "sigma": 9.4
+        },
+        "mot_tracking": {
+          "mu": 44.8,
+          "sigma": 7.2
+        },
+        "anticipation": {
+          "mu": 42.4,
+          "sigma": 9.8
+        },
+        "quiet_eye": {
+          "mu": 44.9,
+          "sigma": 6.1
+        },
+        "scan_frequency": {
+          "mu": 50.1,
+          "sigma": 9.4
+        },
+        "decision_speed": {
+          "mu": 49.2,
+          "sigma": 5.6
+        },
+        "decision_quality": {
+          "mu": 51.6,
+          "sigma": 4.6
+        },
+        "option_generation": {
+          "mu": 48.8,
+          "sigma": 4.9
+        },
+        "acceleration": {
+          "mu": 71.7,
+          "sigma": 5.9
+        },
+        "max_speed": {
+          "mu": 69.1,
+          "sigma": 5.7
+        },
+        "cod_agility": {
+          "mu": 76.1,
+          "sigma": 6.0
+        },
+        "repeated_sprint": {
+          "mu": 65.5,
+          "sigma": 4.7
+        },
+        "power_rsi": {
+          "mu": 69.3,
+          "sigma": 5.7
+        },
+        "max_force": {
+          "mu": 67.7,
+          "sigma": 4.8
+        },
+        "eccentric_strength": {
+          "mu": 63.1,
+          "sigma": 6.4
+        },
+        "fv_balance": {
+          "mu": 69.3,
+          "sigma": 6.1
+        },
+        "execution_fidelity": {
+          "mu": 42.4,
+          "sigma": 4.9
+        },
+        "coordination_var": {
+          "mu": 42.7,
+          "sigma": 6.9
+        },
+        "bilateral_symmetry": {
+          "mu": 46.5,
+          "sigma": 6.7
+        },
+        "first_touch": {
+          "mu": 47.8,
+          "sigma": 5.4
+        },
+        "vo2max": {
+          "mu": 57.8,
+          "sigma": 5.6
+        },
+        "lactate_threshold": {
+          "mu": 63.2,
+          "sigma": 6.2
+        },
+        "running_economy": {
+          "mu": 62.9,
+          "sigma": 7.3
+        },
+        "fatigue_resistance": {
+          "mu": 52.8,
+          "sigma": 5.6
+        },
+        "hrv_readiness": {
+          "mu": 49.7,
+          "sigma": 9.5
+        },
+        "tissue_integrity": {
+          "mu": 57.6,
+          "sigma": 10.2
+        },
+        "load_tolerance": {
+          "mu": 52.6,
+          "sigma": 8.6
+        }
+      }
+    },
+    {
+      "id": "p10",
+      "name": "Ibrahim Ndiaye",
+      "archetype": "technician",
+      "role": "W",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 48.3,
+          "sigma": 8.7
+        },
+        "mot_tracking": {
+          "mu": 56.0,
+          "sigma": 8.5
+        },
+        "anticipation": {
+          "mu": 58.5,
+          "sigma": 8.9
+        },
+        "quiet_eye": {
+          "mu": 53.9,
+          "sigma": 7.3
+        },
+        "scan_frequency": {
+          "mu": 55.0,
+          "sigma": 7.7
+        },
+        "decision_speed": {
+          "mu": 55.1,
+          "sigma": 5.7
+        },
+        "decision_quality": {
+          "mu": 61.6,
+          "sigma": 5.9
+        },
+        "option_generation": {
+          "mu": 53.4,
+          "sigma": 4.9
+        },
+        "acceleration": {
+          "mu": 48.0,
+          "sigma": 6.1
+        },
+        "max_speed": {
+          "mu": 45.6,
+          "sigma": 6.3
+        },
+        "cod_agility": {
+          "mu": 50.2,
+          "sigma": 6.6
+        },
+        "repeated_sprint": {
+          "mu": 50.5,
+          "sigma": 4.5
+        },
+        "power_rsi": {
+          "mu": 44.4,
+          "sigma": 6.3
+        },
+        "max_force": {
+          "mu": 44.7,
+          "sigma": 4.9
+        },
+        "eccentric_strength": {
+          "mu": 40.3,
+          "sigma": 5.7
+        },
+        "fv_balance": {
+          "mu": 45.9,
+          "sigma": 6.2
+        },
+        "execution_fidelity": {
+          "mu": 73.3,
+          "sigma": 7.3
+        },
+        "coordination_var": {
+          "mu": 64.7,
+          "sigma": 5.3
+        },
+        "bilateral_symmetry": {
+          "mu": 62.9,
+          "sigma": 3.5
+        },
+        "first_touch": {
+          "mu": 75.1,
+          "sigma": 4.8
+        },
+        "vo2max": {
+          "mu": 44.3,
+          "sigma": 7.4
+        },
+        "lactate_threshold": {
+          "mu": 48.8,
+          "sigma": 8.0
+        },
+        "running_economy": {
+          "mu": 53.9,
+          "sigma": 5.1
+        },
+        "fatigue_resistance": {
+          "mu": 48.9,
+          "sigma": 7.0
+        },
+        "hrv_readiness": {
+          "mu": 50.6,
+          "sigma": 8.7
+        },
+        "tissue_integrity": {
+          "mu": 58.3,
+          "sigma": 9.6
+        },
+        "load_tolerance": {
+          "mu": 48.9,
+          "sigma": 8.6
+        }
+      }
+    },
+    {
+      "id": "p11",
+      "name": "Lucas Moretti",
+      "archetype": "perceptor",
+      "role": "CM",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 72.9,
+          "sigma": 9.2
+        },
+        "mot_tracking": {
+          "mu": 69.9,
+          "sigma": 9.6
+        },
+        "anticipation": {
+          "mu": 65.7,
+          "sigma": 8.7
+        },
+        "quiet_eye": {
+          "mu": 64.0,
+          "sigma": 6.7
+        },
+        "scan_frequency": {
+          "mu": 73.7,
+          "sigma": 8.0
+        },
+        "decision_speed": {
+          "mu": 58.0,
+          "sigma": 5.2
+        },
+        "decision_quality": {
+          "mu": 60.7,
+          "sigma": 7.0
+        },
+        "option_generation": {
+          "mu": 68.4,
+          "sigma": 7.3
+        },
+        "acceleration": {
+          "mu": 43.5,
+          "sigma": 3.8
+        },
+        "max_speed": {
+          "mu": 48.4,
+          "sigma": 5.7
+        },
+        "cod_agility": {
+          "mu": 48.2,
+          "sigma": 5.5
+        },
+        "repeated_sprint": {
+          "mu": 43.9,
+          "sigma": 7.0
+        },
+        "power_rsi": {
+          "mu": 45.8,
+          "sigma": 6.3
+        },
+        "max_force": {
+          "mu": 44.6,
+          "sigma": 6.3
+        },
+        "eccentric_strength": {
+          "mu": 52.1,
+          "sigma": 8.2
+        },
+        "fv_balance": {
+          "mu": 42.6,
+          "sigma": 5.7
+        },
+        "execution_fidelity": {
+          "mu": 53.1,
+          "sigma": 5.6
+        },
+        "coordination_var": {
+          "mu": 49.8,
+          "sigma": 7.3
+        },
+        "bilateral_symmetry": {
+          "mu": 48.3,
+          "sigma": 5.8
+        },
+        "first_touch": {
+          "mu": 57.9,
+          "sigma": 4.6
+        },
+        "vo2max": {
+          "mu": 48.8,
+          "sigma": 5.5
+        },
+        "lactate_threshold": {
+          "mu": 52.0,
+          "sigma": 7.5
+        },
+        "running_economy": {
+          "mu": 48.4,
+          "sigma": 6.5
+        },
+        "fatigue_resistance": {
+          "mu": 44.0,
+          "sigma": 4.5
+        },
+        "hrv_readiness": {
+          "mu": 56.2,
+          "sigma": 7.4
+        },
+        "tissue_integrity": {
+          "mu": 50.1,
+          "sigma": 8.0
+        },
+        "load_tolerance": {
+          "mu": 49.5,
+          "sigma": 8.8
+        }
+      }
+    },
+    {
+      "id": "p12",
+      "name": "Sofia Reyes",
+      "archetype": "balanced",
+      "role": "CB",
+      "capacities": {
+        "visual_reaction": {
+          "mu": 55.8,
+          "sigma": 8.0
+        },
+        "mot_tracking": {
+          "mu": 58.7,
+          "sigma": 8.9
+        },
+        "anticipation": {
+          "mu": 54.8,
+          "sigma": 7.1
+        },
+        "quiet_eye": {
+          "mu": 50.8,
+          "sigma": 7.2
+        },
+        "scan_frequency": {
+          "mu": 54.5,
+          "sigma": 7.7
+        },
+        "decision_speed": {
+          "mu": 53.5,
+          "sigma": 6.4
+        },
+        "decision_quality": {
+          "mu": 57.1,
+          "sigma": 5.9
+        },
+        "option_generation": {
+          "mu": 54.6,
+          "sigma": 7.7
+        },
+        "acceleration": {
+          "mu": 55.4,
+          "sigma": 5.3
+        },
+        "max_speed": {
+          "mu": 53.9,
+          "sigma": 5.9
+        },
+        "cod_agility": {
+          "mu": 51.6,
+          "sigma": 5.7
+        },
+        "repeated_sprint": {
+          "mu": 56.9,
+          "sigma": 6.5
+        },
+        "power_rsi": {
+          "mu": 54.5,
+          "sigma": 6.4
+        },
+        "max_force": {
+          "mu": 54.6,
+          "sigma": 6.0
+        },
+        "eccentric_strength": {
+          "mu": 55.1,
+          "sigma": 6.5
+        },
+        "fv_balance": {
+          "mu": 49.0,
+          "sigma": 5.2
+        },
+        "execution_fidelity": {
+          "mu": 54.6,
+          "sigma": 7.0
+        },
+        "coordination_var": {
+          "mu": 55.3,
+          "sigma": 7.0
+        },
+        "bilateral_symmetry": {
+          "mu": 61.0,
+          "sigma": 5.6
+        },
+        "first_touch": {
+          "mu": 50.7,
+          "sigma": 6.0
+        },
+        "vo2max": {
+          "mu": 49.4,
+          "sigma": 6.6
+        },
+        "lactate_threshold": {
+          "mu": 51.3,
+          "sigma": 5.1
+        },
+        "running_economy": {
+          "mu": 51.4,
+          "sigma": 7.7
+        },
+        "fatigue_resistance": {
+          "mu": 52.7,
+          "sigma": 7.6
+        },
+        "hrv_readiness": {
+          "mu": 48.2,
+          "sigma": 8.9
+        },
+        "tissue_integrity": {
+          "mu": 55.7,
+          "sigma": 8.3
+        },
+        "load_tolerance": {
+          "mu": 56.1,
+          "sigma": 10.5
+        }
+      }
+    }
+  ],
+  "synergy_graph": {
+    "edges": [
+      {
+        "a": "p01",
+        "b": "p05",
+        "tempo_sync": 0.82,
+        "spatial": 0.78,
+        "weight": 0.794
+      },
+      {
+        "a": "p01",
+        "b": "p08",
+        "tempo_sync": 0.74,
+        "spatial": 0.71,
+        "weight": 0.72
+      },
+      {
+        "a": "p01",
+        "b": "p02",
+        "tempo_sync": 0.68,
+        "spatial": 0.66,
+        "weight": 0.667
+      },
+      {
+        "a": "p05",
+        "b": "p08",
+        "tempo_sync": 0.63,
+        "spatial": 0.7,
+        "weight": 0.654
+      },
+      {
+        "a": "p02",
+        "b": "p01",
+        "tempo_sync": 0.68,
+        "spatial": 0.66,
+        "weight": 0.667
+      },
+      {
+        "a": "p07",
+        "b": "p01",
+        "tempo_sync": 0.8,
+        "spatial": 0.75,
+        "weight": 0.767
+      },
+      {
+        "a": "p07",
+        "b": "p03",
+        "tempo_sync": 0.77,
+        "spatial": 0.72,
+        "weight": 0.737
+      },
+      {
+        "a": "p03",
+        "b": "p04",
+        "tempo_sync": 0.71,
+        "spatial": 0.69,
+        "weight": 0.697
+      },
+      {
+        "a": "p11",
+        "b": "p01",
+        "tempo_sync": 0.66,
+        "spatial": 0.7,
+        "weight": 0.674
+      },
+      {
+        "a": "p08",
+        "b": "p02",
+        "tempo_sync": 0.6,
+        "spatial": 0.64,
+        "weight": 0.614
+      },
+      {
+        "a": "p10",
+        "b": "p02",
+        "tempo_sync": 0.58,
+        "spatial": 0.61,
+        "weight": 0.591
+      },
+      {
+        "a": "p04",
+        "b": "p05",
+        "tempo_sync": 0.55,
+        "spatial": 0.6,
+        "weight": 0.568
+      }
+    ]
+  }
+}

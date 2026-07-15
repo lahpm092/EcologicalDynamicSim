@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+engine/artifacts/*.json
+
+# Node / Vite
+node_modules/
+codex/webapp/dist/
+codex/webapp/public/fixtures/   # synced from contract/ via `npm run sync:fixtures`
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

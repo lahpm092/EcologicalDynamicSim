@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/device_catalog",
+  "title": "DeviceCatalog",
+  "description": "Machine-readable projection of the HPX Performance Lab device menu.",
+  "type": "object",
+  "required": ["version", "groups"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string" },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "devices"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["biomechanics", "force_power", "speed", "field_load", "physiology", "recovery", "vision", "clinical"]
+          },
+          "name": { "type": "string" },
+          "differentiator": { "type": "boolean" },
+          "devices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "priority", "metrics", "signal_keys", "cost_band"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "priority": { "type": "string", "enum": ["core", "differentiator", "advanced"] },
+                "metrics": { "type": "array", "items": { "type": "string" } },
+                "signal_keys": { "type": "array", "items": { "type": "string" } },
+                "cost_band": {
+                  "type": "string",
+                  "enum": ["<1k", "1-5k", "5-15k", "15-35k", "35-80k", "80-150k", "net_new_0"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

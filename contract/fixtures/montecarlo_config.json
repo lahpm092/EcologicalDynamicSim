@@ -1,0 +1,44 @@
+{
+  "scenario_id": "scn_4v3_baseline",
+  "n_trials": 6000,
+  "seed": 20260715,
+  "sample_capacities": true,
+  "constraint_grid": [
+    {
+      "label": "baseline 4v3 \u00b7 med press",
+      "constraints": {
+        "press_intensity": 0.5,
+        "fatigue_precondition": 0.0,
+        "pitch_length": 40.0,
+        "numeric_relation": "4v3"
+      }
+    },
+    {
+      "label": "high press",
+      "constraints": {
+        "press_intensity": 0.85,
+        "fatigue_precondition": 0.0,
+        "pitch_length": 40.0,
+        "numeric_relation": "4v3"
+      }
+    },
+    {
+      "label": "larger pitch",
+      "constraints": {
+        "press_intensity": 0.5,
+        "fatigue_precondition": 0.0,
+        "pitch_length": 52.0,
+        "numeric_relation": "4v3"
+      }
+    },
+    {
+      "label": "fatigued \u00b7 high press",
+      "constraints": {
+        "press_intensity": 0.85,
+        "fatigue_precondition": 0.6,
+        "pitch_length": 40.0,
+        "numeric_relation": "4v3"
+      }
+    }
+  ]
+}

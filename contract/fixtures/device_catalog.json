@@ -1,0 +1,561 @@
+{
+  "version": "1.0.0",
+  "groups": [
+    {
+      "id": "biomechanics",
+      "name": "Biomechanics & motion capture",
+      "devices": [
+        {
+          "id": "theia3d",
+          "name": "Markerless mocap (Theia3D/KinaTrax)",
+          "priority": "differentiator",
+          "metrics": [
+            "3D joint kinematics",
+            "inter-segment coordination",
+            "inter-athlete coordination"
+          ],
+          "signal_keys": [
+            "joint_angles",
+            "coordination_intersegment"
+          ],
+          "cost_band": "35-80k"
+        },
+        {
+          "id": "xsens_mvn",
+          "name": "Inertial IMU suit (Xsens MVN)",
+          "priority": "core",
+          "metrics": [
+            "joint angles in field",
+            "accelerations",
+            "coordination variability/entropy"
+          ],
+          "signal_keys": [
+            "coordination_var",
+            "accel_field"
+          ],
+          "cost_band": "15-35k"
+        },
+        {
+          "id": "highspeed_cam",
+          "name": "High-speed cameras (240-1000fps)",
+          "priority": "core",
+          "metrics": [
+            "2D gesture kinematics",
+            "timing",
+            "sequence"
+          ],
+          "signal_keys": [
+            "gesture_timing_ms",
+            "angle_sequence"
+          ],
+          "cost_band": "5-15k"
+        },
+        {
+          "id": "dartfish_hudl",
+          "name": "Video 2D (Dartfish/Hudl)",
+          "priority": "core",
+          "metrics": [
+            "manual angles/times"
+          ],
+          "signal_keys": [
+            "manual_angle"
+          ],
+          "cost_band": "1-5k"
+        },
+        {
+          "id": "vicon",
+          "name": "Optical markers (Vicon) \u2014 lab only",
+          "priority": "advanced",
+          "metrics": [
+            "3D kinematics + kinetics gold standard"
+          ],
+          "signal_keys": [
+            "kinematics_gold"
+          ],
+          "cost_band": "80-150k"
+        }
+      ]
+    },
+    {
+      "id": "force_power",
+      "name": "Force, power & neuromuscular",
+      "devices": [
+        {
+          "id": "vald_ecosystem",
+          "name": "VALD (ForceDecks+ForceFrame+NordBord+GroinBar+DynaMo)",
+          "priority": "core",
+          "metrics": [
+            "CMJ/RSI-mod",
+            "impulse",
+            "L/R asymmetry",
+            "max isometric force",
+            "eccentric hamstring/adductor force"
+          ],
+          "signal_keys": [
+            "cmj_cm",
+            "rsi_mod",
+            "lr_asymmetry_pct",
+            "iso_force_n",
+            "ecc_hamstring_n"
+          ],
+          "cost_band": "35-80k"
+        },
+        {
+          "id": "gymaware_vbt",
+          "name": "Bar velocity \u2014 VBT (GymAware)",
+          "priority": "core",
+          "metrics": [
+            "mean bar velocity",
+            "power",
+            "velocity loss"
+          ],
+          "signal_keys": [
+            "bar_velocity_ms",
+            "velocity_loss_pct"
+          ],
+          "cost_band": "5-15k"
+        },
+        {
+          "id": "kbox_flywheel",
+          "name": "Flywheel/eccentric (Exxentric kBox Pro)",
+          "priority": "differentiator",
+          "metrics": [
+            "eccentric-concentric power/work"
+          ],
+          "signal_keys": [
+            "ecc_power_w"
+          ],
+          "cost_band": "5-15k"
+        },
+        {
+          "id": "sprint_1080",
+          "name": "Robotic resistance + sprint (1080 Sprint)",
+          "priority": "differentiator",
+          "metrics": [
+            "force-velocity profile",
+            "power",
+            "resisted velocity"
+          ],
+          "signal_keys": [
+            "fv_profile",
+            "resisted_velocity_ms"
+          ],
+          "cost_band": "15-35k"
+        },
+        {
+          "id": "biodex_iso",
+          "name": "Isokinetic (Biodex/HUMAC) \u2014 RTP",
+          "priority": "advanced",
+          "metrics": [
+            "peak torque by angle",
+            "H:Q ratio"
+          ],
+          "signal_keys": [
+            "peak_torque_nm",
+            "hq_ratio"
+          ],
+          "cost_band": "35-80k"
+        },
+        {
+          "id": "delsys_emg",
+          "name": "Surface EMG (Delsys Trigno)",
+          "priority": "advanced",
+          "metrics": [
+            "activation amplitude/timing",
+            "co-contraction"
+          ],
+          "signal_keys": [
+            "emg_timing_ms"
+          ],
+          "cost_band": "15-35k"
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "name": "Speed, acceleration & linear power",
+      "devices": [
+        {
+          "id": "freelap_gates",
+          "name": "Timing gates (Freelap)",
+          "priority": "core",
+          "metrics": [
+            "sprint times/velocity",
+            "acceleration per segment"
+          ],
+          "signal_keys": [
+            "sprint_velocity_ms",
+            "accel_segment"
+          ],
+          "cost_band": "1-5k"
+        },
+        {
+          "id": "optojump",
+          "name": "Optojump (Microgate)",
+          "priority": "core",
+          "metrics": [
+            "contact time",
+            "jump height",
+            "RSI",
+            "cadence",
+            "stride length"
+          ],
+          "signal_keys": [
+            "contact_time_ms",
+            "rsi",
+            "stride_length_m"
+          ],
+          "cost_band": "5-15k"
+        },
+        {
+          "id": "stalker_radar",
+          "name": "Speed radar (Stalker ATS)",
+          "priority": "differentiator",
+          "metrics": [
+            "velocity-time curve",
+            "acceleration",
+            "max velocity"
+          ],
+          "signal_keys": [
+            "max_velocity_ms",
+            "accel_curve"
+          ],
+          "cost_band": "1-5k"
+        }
+      ]
+    },
+    {
+      "id": "field_load",
+      "name": "External/internal field load (tracking)",
+      "devices": [
+        {
+          "id": "catapult_gps",
+          "name": "GPS/GNSS (Catapult/STATSports)",
+          "priority": "core",
+          "metrics": [
+            "total & high-speed distance",
+            "accel/decel",
+            "PlayerLoad \u2192 ACWR"
+          ],
+          "signal_keys": [
+            "playerload",
+            "acwr",
+            "hsr_distance_m"
+          ],
+          "cost_band": "35-80k"
+        },
+        {
+          "id": "polar_team_hr",
+          "name": "Team HR (Polar Team Pro)",
+          "priority": "core",
+          "metrics": [
+            "HR",
+            "TRIMP",
+            "time in zones"
+          ],
+          "signal_keys": [
+            "trimp",
+            "hr_zone_time"
+          ],
+          "cost_band": "5-15k"
+        },
+        {
+          "id": "kinexon",
+          "name": "Indoor local positioning (Kinexon)",
+          "priority": "differentiator",
+          "metrics": [
+            "position",
+            "velocity",
+            "indoor load"
+          ],
+          "signal_keys": [
+            "indoor_position",
+            "indoor_load"
+          ],
+          "cost_band": "35-80k"
+        },
+        {
+          "id": "skillcorner",
+          "name": "Optical game tracking (SkillCorner/TrackMan)",
+          "priority": "differentiator",
+          "metrics": [
+            "contextual spatiotemporal position",
+            "throw/bat/club/ball data"
+          ],
+          "signal_keys": [
+            "spatiotemporal_pos"
+          ],
+          "cost_band": "35-80k"
+        }
+      ]
+    },
+    {
+      "id": "physiology",
+      "name": "Physiology / metabolic",
+      "devices": [
+        {
+          "id": "cosmed_k5",
+          "name": "Gas analyzer / VO2 (COSMED K5)",
+          "priority": "differentiator",
+          "metrics": [
+            "VO2max",
+            "ventilatory thresholds",
+            "running economy",
+            "RER"
+          ],
+          "signal_keys": [
+            "vo2max",
+            "vt1",
+            "running_economy"
+          ],
+          "cost_band": "35-80k"
+        },
+        {
+          "id": "lactate_scout",
+          "name": "Lactate (Lactate Scout)",
+          "priority": "core",
+          "metrics": [
+            "lactate concentration",
+            "lactate threshold"
+          ],
+          "signal_keys": [
+            "lactate_mmol",
+            "lactate_threshold"
+          ],
+          "cost_band": "<1k"
+        },
+        {
+          "id": "inbody",
+          "name": "Body composition (InBody 770)",
+          "priority": "differentiator",
+          "metrics": [
+            "lean/fat mass",
+            "body water",
+            "segmental"
+          ],
+          "signal_keys": [
+            "lean_mass_kg",
+            "fat_pct"
+          ],
+          "cost_band": "35-80k"
+        },
+        {
+          "id": "dexa",
+          "name": "Composition gold standard (DEXA) \u2014 clinical",
+          "priority": "advanced",
+          "metrics": [
+            "composition + bone mineral density"
+          ],
+          "signal_keys": [
+            "bmd",
+            "composition_gold"
+          ],
+          "cost_band": "80-150k"
+        },
+        {
+          "id": "refractometer",
+          "name": "Hydration (refractometer)",
+          "priority": "core",
+          "metrics": [
+            "urine specific gravity"
+          ],
+          "signal_keys": [
+            "usg"
+          ],
+          "cost_band": "<1k"
+        },
+        {
+          "id": "moxy_nirs",
+          "name": "Muscle oxygenation NIRS (Moxy)",
+          "priority": "advanced",
+          "metrics": [
+            "SmO2",
+            "tHb"
+          ],
+          "signal_keys": [
+            "smo2",
+            "thb"
+          ],
+          "cost_band": "1-5k"
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "name": "Recovery, sleep & readiness",
+      "devices": [
+        {
+          "id": "polar_h10",
+          "name": "HR/HRV precision ECG band (Polar H10)",
+          "priority": "core",
+          "metrics": [
+            "HR",
+            "R-R intervals (ECG)"
+          ],
+          "signal_keys": [
+            "rr_intervals",
+            "hr_ecg"
+          ],
+          "cost_band": "1-5k"
+        },
+        {
+          "id": "kubios",
+          "name": "HRV/load software (Kubios/Firstbeat)",
+          "priority": "core",
+          "metrics": [
+            "rMSSD",
+            "SDNN",
+            "LF/HF",
+            "readiness/recovery"
+          ],
+          "signal_keys": [
+            "rmssd",
+            "sdnn",
+            "readiness"
+          ],
+          "cost_band": "5-15k"
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "name": "Vision training & perception-action (differentiator \u2014 Dr. Laby)",
+      "differentiator": true,
+      "devices": [
+        {
+          "id": "senaptec_station",
+          "name": "Visual evaluation (Senaptec Sensory Station)",
+          "priority": "differentiator",
+          "metrics": [
+            "dynamic acuity",
+            "contrast sensitivity",
+            "tracking",
+            "visuomotor RT",
+            "eye-hand coordination"
+          ],
+          "signal_keys": [
+            "dynamic_acuity",
+            "visuomotor_rt_ms",
+            "eye_hand_coord"
+          ],
+          "cost_band": "5-15k"
+        },
+        {
+          "id": "neurotracker",
+          "name": "3D perceptual tracking (NeuroTracker)",
+          "priority": "differentiator",
+          "metrics": [
+            "3D-MOT speed threshold"
+          ],
+          "signal_keys": [
+            "mot_threshold"
+          ],
+          "cost_band": "1-5k"
+        },
+        {
+          "id": "eye_tracking",
+          "name": "Eye tracking / Quiet Eye (Tobii/Pupil Labs)",
+          "priority": "differentiator",
+          "metrics": [
+            "fixations",
+            "gaze",
+            "Quiet Eye duration"
+          ],
+          "signal_keys": [
+            "quiet_eye_ms",
+            "fixation_count"
+          ],
+          "cost_band": "15-35k"
+        },
+        {
+          "id": "senaptec_strobe",
+          "name": "Strobe training (Senaptec Strobe)",
+          "priority": "core",
+          "metrics": [
+            "training (no direct metric)"
+          ],
+          "signal_keys": [],
+          "cost_band": "<1k"
+        },
+        {
+          "id": "blazepod",
+          "name": "Reaction lights (FitLight/BlazePod)",
+          "priority": "core",
+          "metrics": [
+            "reaction time",
+            "decision speed",
+            "hits"
+          ],
+          "signal_keys": [
+            "reaction_time_ms",
+            "decision_speed",
+            "hits"
+          ],
+          "cost_band": "1-5k"
+        },
+        {
+          "id": "dynavision_d2",
+          "name": "Visuomotor reaction (Dynavision D2)",
+          "priority": "differentiator",
+          "metrics": [
+            "visuomotor RT",
+            "hits/min"
+          ],
+          "signal_keys": [
+            "visuomotor_rt_ms",
+            "hits_min"
+          ],
+          "cost_band": "5-15k"
+        },
+        {
+          "id": "vr_rezzil",
+          "name": "Sport-specific VR (Rezzil/WIN Reality)",
+          "priority": "differentiator",
+          "metrics": [
+            "anticipation",
+            "pitch recognition",
+            "decision quality"
+          ],
+          "signal_keys": [
+            "vr_decision_quality",
+            "anticipation_score"
+          ],
+          "cost_band": "5-15k"
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "name": "Clinical / imaging (LATIMED + Human Paradox)",
+      "devices": [
+        {
+          "id": "msk_ultrasound",
+          "name": "Portable MSK ultrasound",
+          "priority": "core",
+          "metrics": [
+            "soft-tissue imaging",
+            "injury state",
+            "repair tracking"
+          ],
+          "signal_keys": [
+            "tissue_state",
+            "injury_status"
+          ],
+          "cost_band": "15-35k"
+        },
+        {
+          "id": "mri_latimed",
+          "name": "MRI/imaging access (LATIMED network)",
+          "priority": "core",
+          "metrics": [
+            "advanced diagnostic imaging"
+          ],
+          "signal_keys": [
+            "mri_findings"
+          ],
+          "cost_band": "net_new_0"
+        }
+      ]
+    }
+  ]
+}

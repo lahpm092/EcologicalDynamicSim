@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/prescription",
+  "title": "Prescription",
+  "description": "A Constraint-Led Approach training prescription that resolves one bottleneck using Performance Lab devices.",
+  "type": "object",
+  "required": ["id", "player_id", "bottleneck_label", "hypothesis", "constraints", "devices", "tests", "expected_adaptation", "transfer_check"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "player_id": { "type": "string" },
+    "bottleneck_label": { "type": "string" },
+    "hypothesis": { "type": "string" },
+    "constraints": {
+      "type": "object",
+      "required": ["task", "environment", "individual"],
+      "additionalProperties": false,
+      "properties": {
+        "task": { "type": "array", "items": { "type": "string" } },
+        "environment": { "type": "array", "items": { "type": "string" } },
+        "individual": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "devices": {
+      "type": "array",
+      "description": "device ids from the catalog used to MEASURE and/or TRAIN",
+      "items": {
+        "type": "object",
+        "required": ["device_id", "use"],
+        "additionalProperties": false,
+        "properties": {
+          "device_id": { "type": "string" },
+          "use": { "type": "string", "enum": ["measure", "train", "measure_train"] }
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "description": "KPIs/metrics tracked (device metric keys or in-sim metrics)",
+      "items": { "type": "string" }
+    },
+    "expected_adaptation": {
+      "type": "object",
+      "required": ["capacity", "delta_mu", "weeks"],
+      "additionalProperties": false,
+      "properties": {
+        "capacity": { "type": "string" },
+        "delta_mu": { "type": "number", "description": "expected shift in capacity mu points over the block" },
+        "weeks": { "type": "integer", "minimum": 1 },
+        "responder_rate": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "transfer_check": { "type": "string", "description": "how transfer to the game scenario is confirmed (re-sim + representative drill KPI)" }
+  }
+}

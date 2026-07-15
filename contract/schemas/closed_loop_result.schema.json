@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/closed_loop_result",
+  "title": "ClosedLoopResult",
+  "description": "One full learning cycle: baseline -> prescribe -> synthetic post-data -> re-sim, with the change in realized affordance rate.",
+  "type": "object",
+  "required": ["player_id", "scenario_id", "condition_label", "baseline", "post", "delta_realized", "resolved", "prescription_id"],
+  "additionalProperties": false,
+  "properties": {
+    "player_id": { "type": "string" },
+    "scenario_id": { "type": "string" },
+    "condition_label": { "type": "string" },
+    "prescription_id": { "type": "string" },
+    "baseline": {
+      "type": "object",
+      "required": ["realized_rate", "bottleneck_label", "primary_stage", "primary_capacity"],
+      "additionalProperties": false,
+      "properties": {
+        "realized_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "bottleneck_label": { "type": "string" },
+        "primary_stage": { "type": "string" },
+        "primary_capacity": { "type": "string" }
+      }
+    },
+    "post": {
+      "type": "object",
+      "required": ["realized_rate", "bottleneck_label", "primary_stage", "primary_capacity"],
+      "additionalProperties": false,
+      "properties": {
+        "realized_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "bottleneck_label": { "type": "string" },
+        "primary_stage": { "type": "string" },
+        "primary_capacity": { "type": "string" }
+      }
+    },
+    "delta_realized": { "type": "number", "description": "post.realized_rate - baseline.realized_rate" },
+    "resolved": { "type": "boolean", "description": "did the targeted bottleneck stop being primary?" },
+    "capacity_change": {
+      "type": "object",
+      "description": "capacity key -> {before_mu, after_mu}",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["before_mu", "after_mu"],
+        "additionalProperties": false,
+        "properties": {
+          "before_mu": { "type": "number" },
+          "after_mu": { "type": "number" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/affordance_eval",
+  "title": "AffordanceEval",
+  "description": "Deterministic funnel evaluation of every candidate affordance (lane) for one scenario frame.",
+  "type": "object",
+  "required": ["scenario_id", "carrier_id", "lanes", "kpis"],
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": { "type": "string" },
+    "carrier_id": { "type": "string" },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "from", "to", "exists", "difficulty", "p_perc", "p_sel", "p_real", "S", "color"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["line_splitting_pass", "through_ball_timing_run", "third_man_run", "switch_of_play", "one_v_one_dribble", "give_and_go", "driving_run_into_space", "hold_retain"]
+          },
+          "from": { "type": "string", "description": "player id (carrier)" },
+          "to": { "type": ["string", "null"], "description": "target player id, or null for solo affordances" },
+          "cooperative": { "type": "boolean" },
+          "exists": { "type": "boolean" },
+          "difficulty": { "type": "number", "minimum": 0, "maximum": 1 },
+          "p_perc": { "type": "number", "minimum": 0, "maximum": 1 },
+          "p_sel": { "type": "number", "minimum": 0, "maximum": 1 },
+          "p_real": { "type": "number", "minimum": 0, "maximum": 1 },
+          "S": { "type": "number", "minimum": 0, "maximum": 1, "description": "composite success = exists * p_perc * p_sel * p_real" },
+          "color": { "type": "string", "enum": ["green", "yellow", "red"] },
+          "geometry": {
+            "type": "object",
+            "description": "optional geometry the UI can draw (endpoints in meters)",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "kpis": {
+      "type": "object",
+      "required": ["realized_affordance_rate", "progression_prob", "turnover_risk"],
+      "additionalProperties": true,
+      "properties": {
+        "realized_affordance_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "progression_prob": { "type": "number", "minimum": 0, "maximum": 1 },
+        "turnover_risk": { "type": "number", "minimum": 0, "maximum": 1 },
+        "best_lane_id": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

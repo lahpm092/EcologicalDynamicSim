@@ -1,0 +1,151 @@
+{
+  "scenario_id": "scn_4v3_baseline",
+  "n_trials": 6000,
+  "seed": 20260715,
+  "per_condition": [
+    {
+      "label": "baseline 4v3 \u00b7 med press",
+      "constraints": {
+        "pitch_length": 40.0,
+        "pitch_width": 30.0,
+        "numeric_relation": "4v3",
+        "press_intensity": 0.5,
+        "target_rule": "progress_line",
+        "fatigue_precondition": 0.0,
+        "ball_speed": 18.0
+      },
+      "realized_rate": 0.409,
+      "progression_odds": 0.409,
+      "turnover_risk": 0.464,
+      "fatigue": {
+        "mean_end_load": 1.0,
+        "trajectory": [
+          0.0,
+          0.03,
+          0.06,
+          0.09,
+          0.12,
+          0.15
+        ]
+      },
+      "tissue_flag_rate": 0.0,
+      "ci95": {
+        "realized_rate_lo": 0.397,
+        "realized_rate_hi": 0.422
+      },
+      "stage_failures": {
+        "perceive": 0.0,
+        "select": 0.215,
+        "realize": 0.785
+      }
+    },
+    {
+      "label": "high press",
+      "constraints": {
+        "pitch_length": 40.0,
+        "pitch_width": 30.0,
+        "numeric_relation": "4v3",
+        "press_intensity": 0.85,
+        "target_rule": "progress_line",
+        "fatigue_precondition": 0.0,
+        "ball_speed": 18.0
+      },
+      "realized_rate": 0.379,
+      "progression_odds": 0.379,
+      "turnover_risk": 0.467,
+      "fatigue": {
+        "mean_end_load": 1.28,
+        "trajectory": [
+          0.0,
+          0.038,
+          0.077,
+          0.115,
+          0.154,
+          0.192
+        ]
+      },
+      "tissue_flag_rate": 0.252,
+      "ci95": {
+        "realized_rate_lo": 0.366,
+        "realized_rate_hi": 0.391
+      },
+      "stage_failures": {
+        "perceive": 0.0,
+        "select": 0.248,
+        "realize": 0.752
+      }
+    },
+    {
+      "label": "larger pitch",
+      "constraints": {
+        "pitch_length": 52.0,
+        "pitch_width": 30.0,
+        "numeric_relation": "4v3",
+        "press_intensity": 0.5,
+        "target_rule": "progress_line",
+        "fatigue_precondition": 0.0,
+        "ball_speed": 18.0
+      },
+      "realized_rate": 0.452,
+      "progression_odds": 0.452,
+      "turnover_risk": 0.435,
+      "fatigue": {
+        "mean_end_load": 1.0,
+        "trajectory": [
+          0.0,
+          0.03,
+          0.06,
+          0.09,
+          0.12,
+          0.15
+        ]
+      },
+      "tissue_flag_rate": 0.0,
+      "ci95": {
+        "realized_rate_lo": 0.44,
+        "realized_rate_hi": 0.465
+      },
+      "stage_failures": {
+        "perceive": 0.0,
+        "select": 0.205,
+        "realize": 0.795
+      }
+    },
+    {
+      "label": "fatigued \u00b7 high press",
+      "constraints": {
+        "pitch_length": 40.0,
+        "pitch_width": 30.0,
+        "numeric_relation": "4v3",
+        "press_intensity": 0.85,
+        "target_rule": "progress_line",
+        "fatigue_precondition": 0.6,
+        "ball_speed": 18.0
+      },
+      "realized_rate": 0.296,
+      "progression_odds": 0.296,
+      "turnover_risk": 0.527,
+      "fatigue": {
+        "mean_end_load": 2.048,
+        "trajectory": [
+          0.6,
+          0.661,
+          0.723,
+          0.784,
+          0.846,
+          0.907
+        ]
+      },
+      "tissue_flag_rate": 0.25,
+      "ci95": {
+        "realized_rate_lo": 0.285,
+        "realized_rate_hi": 0.308
+      },
+      "stage_failures": {
+        "perceive": 0.0,
+        "select": 0.251,
+        "realize": 0.749
+      }
+    }
+  ]
+}

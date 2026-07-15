@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/player_vector",
+  "title": "PlayerVector",
+  "description": "A player as a vector of latent capacity distributions (mu, sigma).",
+  "type": "object",
+  "required": ["id", "name", "archetype", "role", "capacities"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "archetype": {
+      "type": "string",
+      "enum": ["perceptor", "athlete", "technician", "engine", "fragile_elite", "balanced", "connector", "poacher"]
+    },
+    "role": { "type": "string", "enum": ["ST", "AM", "W", "CM", "DM", "FB", "CB"] },
+    "capacities": {
+      "type": "object",
+      "description": "Every key from enums.md#capacity-keys must be present.",
+      "additionalProperties": false,
+      "minProperties": 27,
+      "patternProperties": {
+        "^(visual_reaction|mot_tracking|anticipation|quiet_eye|scan_frequency|decision_speed|decision_quality|option_generation|acceleration|max_speed|cod_agility|repeated_sprint|power_rsi|max_force|eccentric_strength|fv_balance|execution_fidelity|coordination_var|bilateral_symmetry|first_touch|vo2max|lactate_threshold|running_economy|fatigue_resistance|hrv_readiness|tissue_integrity|load_tolerance)$": {
+          "type": "object",
+          "required": ["mu", "sigma"],
+          "additionalProperties": false,
+          "properties": {
+            "mu": { "type": "number", "minimum": 0, "maximum": 100 },
+            "sigma": { "type": "number", "exclusiveMinimum": 0, "maximum": 40 }
+          }
+        }
+      }
+    }
+  }
+}

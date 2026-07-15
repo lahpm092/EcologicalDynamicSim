@@ -1,0 +1,92 @@
+{
+  "id": "scn_4v3_baseline",
+  "name": "4v3 attacking third \u2014 central overload",
+  "pitch": {
+    "length": 40.0,
+    "width": 30.0
+  },
+  "progression_line": 32.0,
+  "players": [
+    {
+      "id": "p01",
+      "team": "attack",
+      "role": "AM",
+      "x": 20.0,
+      "y": 15.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "has_ball": true
+    },
+    {
+      "id": "p05",
+      "team": "attack",
+      "role": "ST",
+      "x": 28.5,
+      "y": 20.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "has_ball": false
+    },
+    {
+      "id": "p08",
+      "team": "attack",
+      "role": "ST",
+      "x": 27.0,
+      "y": 10.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "has_ball": false
+    },
+    {
+      "id": "p02",
+      "team": "attack",
+      "role": "W",
+      "x": 24.0,
+      "y": 26.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "has_ball": false
+    },
+    {
+      "id": "d1",
+      "team": "defense",
+      "role": "CB",
+      "x": 26.0,
+      "y": 16.0,
+      "vx": 0.0,
+      "vy": 0.0
+    },
+    {
+      "id": "d2",
+      "team": "defense",
+      "role": "CB",
+      "x": 29.0,
+      "y": 12.0,
+      "vx": 0.0,
+      "vy": 0.0
+    },
+    {
+      "id": "d3",
+      "team": "defense",
+      "role": "CB",
+      "x": 28.0,
+      "y": 22.5,
+      "vx": 0.0,
+      "vy": 0.0
+    }
+  ],
+  "ball": {
+    "x": 20.0,
+    "y": 15.0,
+    "carrier_id": "p01"
+  },
+  "constraints": {
+    "pitch_length": 40.0,
+    "pitch_width": 30.0,
+    "numeric_relation": "4v3",
+    "press_intensity": 0.5,
+    "target_rule": "progress_line",
+    "fatigue_precondition": 0.0,
+    "ball_speed": 18.0
+  }
+}

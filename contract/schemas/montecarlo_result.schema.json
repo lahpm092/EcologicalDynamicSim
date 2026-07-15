@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/montecarlo_result",
+  "title": "MonteCarloResult",
+  "description": "Aggregated Monte Carlo outcomes per constraint condition.",
+  "type": "object",
+  "required": ["scenario_id", "n_trials", "seed", "per_condition"],
+  "additionalProperties": false,
+  "properties": {
+    "scenario_id": { "type": "string" },
+    "n_trials": { "type": "integer" },
+    "seed": { "type": "integer" },
+    "per_condition": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "constraints", "realized_rate", "progression_odds", "turnover_risk", "fatigue", "tissue_flag_rate", "ci95"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "constraints": { "type": "object", "additionalProperties": true },
+          "realized_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+          "progression_odds": { "type": "number", "minimum": 0, "maximum": 1 },
+          "turnover_risk": { "type": "number", "minimum": 0, "maximum": 1 },
+          "fatigue": {
+            "type": "object",
+            "required": ["mean_end_load", "trajectory"],
+            "additionalProperties": false,
+            "properties": {
+              "mean_end_load": { "type": "number", "minimum": 0 },
+              "trajectory": { "type": "array", "items": { "type": "number" } }
+            }
+          },
+          "tissue_flag_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+          "ci95": {
+            "type": "object",
+            "required": ["realized_rate_lo", "realized_rate_hi"],
+            "additionalProperties": false,
+            "properties": {
+              "realized_rate_lo": { "type": "number", "minimum": 0, "maximum": 1 },
+              "realized_rate_hi": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          },
+          "stage_failures": {
+            "type": "object",
+            "description": "share of failed trials attributed to each funnel stage (sums ~1)",
+            "additionalProperties": false,
+            "properties": {
+              "perceive": { "type": "number", "minimum": 0, "maximum": 1 },
+              "select": { "type": "number", "minimum": 0, "maximum": 1 },
+              "realize": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

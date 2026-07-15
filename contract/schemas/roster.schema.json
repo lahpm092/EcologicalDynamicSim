@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hpx/roster",
+  "title": "Roster",
+  "description": "A squad of player vectors plus the team synergy graph.",
+  "type": "object",
+  "required": ["version", "seed", "players", "synergy_graph"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string" },
+    "seed": { "type": "integer" },
+    "players": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 14,
+      "items": { "$ref": "hpx/player_vector" }
+    },
+    "synergy_graph": {
+      "type": "object",
+      "required": ["edges"],
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["a", "b", "tempo_sync", "spatial", "weight"],
+            "additionalProperties": false,
+            "properties": {
+              "a": { "type": "string", "description": "player id" },
+              "b": { "type": "string", "description": "player id" },
+              "tempo_sync": { "type": "number", "minimum": 0, "maximum": 1 },
+              "spatial": { "type": "number", "minimum": 0, "maximum": 1 },
+              "weight": { "type": "number", "minimum": 0, "maximum": 1, "description": "combined edge weight used by cooperative affordances" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
