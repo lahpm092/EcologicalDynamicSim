@@ -1,69 +1,113 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { LowPolyBackdrop } from "./components/LowPolyBackdrop";
+import { ClosedLoopScreen } from "./screens/ClosedLoopScreen";
+import { MonteCarloScreen } from "./screens/MonteCarloScreen";
+import { PrescriptionScreen } from "./screens/PrescriptionScreen";
+import { RosterScreen } from "./screens/RosterScreen";
+import { ScenarioStudio } from "./screens/ScenarioStudio";
+import { DATA_SOURCE_LABEL } from "./data/source";
 import { useStore, type ScreenId } from "./state/store";
-import { dataSource, DATA_SOURCE_LABEL } from "./data/source";
-import type { Roster } from "./contract/types";
+import "./styles/layout.css";
 
-const SCREENS: { id: ScreenId; label: string }[] = [
-  { id: "roster", label: "Roster / Vectors" },
-  { id: "scenario", label: "Scenario Studio" },
-  { id: "montecarlo", label: "Monte Carlo" },
-  { id: "prescription", label: "Prescription" },
-  { id: "closedloop", label: "Closed Loop" },
-];
+const SCREENS = [
+  { id: "roster", index: "01", eyebrow: "Human system", label: "Player atlas" },
+  { id: "scenario", index: "02", eyebrow: "Representative task", label: "Scenario studio" },
+  { id: "montecarlo", index: "03", eyebrow: "Stress test", label: "Monte Carlo" },
+  { id: "prescription", index: "04", eyebrow: "Constraint design", label: "CLA prescription" },
+  { id: "closedloop", index: "05", eyebrow: "Adaptation proof", label: "Closed loop" },
+] as const satisfies ReadonlyArray<{
+  id: ScreenId;
+  index: string;
+  eyebrow: string;
+  label: string;
+}>;
 
-// Placeholder screen — proves the data layer + contract types work end to end.
-// Codex replaces each screen per codex/PLAN_CODEX.md (W1..W5).
-function Placeholder({ screen }: { screen: ScreenId }) {
-  const [roster, setRoster] = useState<Roster | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  useEffect(() => { dataSource.loadRoster().then(setRoster).catch((e) => setErr(String(e))); }, []);
-
-  return (
-    <div>
-      <h2 style={{ marginTop: 0 }}>{SCREENS.find((s) => s.id === screen)?.label}</h2>
-      <p style={{ color: "var(--muted)" }}>
-        Scaffold ready. Build this screen per <code>codex/PLAN_CODEX.md</code>. Data comes from the
-        frozen contract fixtures via <code>dataSource</code>.
-      </p>
-      {err && <div className="panel" style={{ color: "var(--defense)" }}>Failed to load fixtures: {err}</div>}
-      {roster && (
-        <div className="panel">
-          <div style={{ color: "var(--muted)", fontSize: 12, marginBottom: 8 }}>
-            roster.json · v{roster.version} · {roster.players.length} players · {roster.synergy_graph.edges.length} synergy edges
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(180px,1fr))", gap: 8 }}>
-            {roster.players.map((p) => (
-              <div key={p.id} className="tile" style={{ padding: 12 }}>
-                <div style={{ fontWeight: 600 }}>{p.name}</div>
-                <div style={{ fontSize: 12, color: "var(--muted)" }}>{p.role} · {p.archetype}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
+const SCREEN_COMPONENTS: Record<ScreenId, React.ReactNode> = {
+  roster: <RosterScreen />,
+  scenario: <ScenarioStudio />,
+  montecarlo: <MonteCarloScreen />,
+  prescription: <PrescriptionScreen />,
+  closedloop: <ClosedLoopScreen />,
+};
 
 export default function App() {
   const { screen, setScreen, theme, toggleTheme } = useStore();
-  useEffect(() => { document.documentElement.setAttribute("data-theme", theme); }, [theme]);
+  const activeScreen = SCREENS.find((item) => item.id === screen) ?? SCREENS[0];
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   return (
-    <div className="app">
-      <nav className="nav">
-        <h1>HPX · EcoDyn Sim</h1>
-        {SCREENS.map((s) => (
-          <button key={s.id} className={screen === s.id ? "active" : ""} onClick={() => setScreen(s.id)}>
-            {s.label}
+    <div className="app-shell">
+      <LowPolyBackdrop />
+
+      <aside className="side-rail">
+        <div className="brand-lockup" aria-label="HPX Performance Lab">
+          <svg className="brand-mark" viewBox="0 0 52 52" aria-hidden="true">
+            <path d="M26 2 48 14v24L26 50 4 38V14Z" />
+            <path d="m26 2 5 19 17-7-12 14 12 10-17-7-5 19-5-19-17 7 12-10L4 14l17 7Z" />
+          </svg>
+          <div>
+            <span>HPX</span>
+            <strong>Performance Lab</strong>
+          </div>
+        </div>
+
+        <div className="rail-rule" />
+        <p className="rail-kicker">Ecological dynamics</p>
+        <p className="rail-intro">From player capacity to representative action—and back again.</p>
+
+        <nav className="screen-nav" aria-label="Simulator views">
+          {SCREENS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`screen-nav__item${screen === item.id ? " is-active" : ""}`}
+              onClick={() => setScreen(item.id)}
+              aria-current={screen === item.id ? "page" : undefined}
+            >
+              <span className="screen-nav__index">{item.index}</span>
+              <span>
+                <small>{item.eyebrow}</small>
+                <strong>{item.label}</strong>
+              </span>
+              <span className="screen-nav__arrow" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="rail-footer">
+          <button className="theme-toggle" type="button" onClick={toggleTheme}>
+            <span className="theme-toggle__icon" aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
+            <span>{theme === "dark" ? "Day parchment" : "Aged parchment"}</span>
+            <span className="theme-toggle__state">{theme === "dark" ? "Light" : "Dark"}</span>
           </button>
-        ))}
-        <div className="spacer" />
-        <button onClick={toggleTheme}>{theme === "dark" ? "☀ Light" : "☾ Dark"}</button>
-        <div className="badge">source: {DATA_SOURCE_LABEL}</div>
-      </nav>
-      <main className="content">
-        <Placeholder screen={screen} />
+          <div className="source-stamp">
+            <span className="source-stamp__pulse" />
+            <span>
+              <small>Data provenance</small>
+              <strong>{DATA_SOURCE_LABEL}</strong>
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <main className="workspace" id="main-content">
+        <header className="workspace-bar">
+          <div className="workspace-bar__crumbs">
+            <span>HPX atlas</span>
+            <span aria-hidden="true">/</span>
+            <strong>{activeScreen.label}</strong>
+          </div>
+          <div className="workspace-bar__meta">
+            <span>Model 1.0</span>
+            <span className="workspace-bar__live"><i /> Synthetic cohort · live</span>
+          </div>
+        </header>
+        <section className="workspace-canvas" aria-live="polite">
+          {SCREEN_COMPONENTS[screen]}
+        </section>
       </main>
     </div>
   );
