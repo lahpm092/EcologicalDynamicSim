@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { Constraints } from "../contract/types";
 
-export type ScreenId = "roster" | "scenario" | "montecarlo" | "prescription" | "closedloop";
+export type ScreenId = "roster" | "scenario" | "montecarlo" | "prescription" | "closedloop" | "affordances";
 export type Theme = "light" | "dark";
 
 interface AppState {

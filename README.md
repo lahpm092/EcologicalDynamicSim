@@ -61,6 +61,30 @@ npm run sync:fixtures    # copy ../../contract/fixtures -> public/fixtures
 npm run dev              # http://localhost:5173
 ```
 
+## Screen 06 — Affordance theatre (three.js)
+
+A live 3D companion to the analytical screens: the 12 roster players as **low-poly chess
+pieces** (role → piece: ST queen, AM bishop, W/FB knight, CM/DM rook, CB king; opposition =
+petrol pawns) on a sepia parchment pitch, rendered in three.js to the Sepia Atlas design
+system. Three acts:
+
+1. **The stage** — drag pieces into position, grant the ball, and watch affordance lanes
+   (the same perceive → select → realize funnel as the engine, ported to TypeScript in
+   `src/affordances/sim/`) recompute live; run a full multi-beat play with editorial captions.
+2. **Strategy lab** — one button runs **4 boards × 10 plays = 40 randomized simulations**
+   rendered in real time, then aggregates outcome-weighted **ideal positions** (gold ghost
+   pieces + dispersion rings), a **who-affords-whom** pair ranking, and auto-captures two
+   replay clips per player (signature + weakness).
+3. **Player atlas** — a card per player (invented crest icons, no photos) with signature
+   affordances, where they break down (funnel stage + implicated capacities), the
+   device-backed training prescription from `player_plan.json`, and the captured clips
+   replayed on looping cinematic boards.
+
+The gate math mirrors `engine/FORMULAS.md` §4–6 exactly; dynamic-play extensions beyond the
+engine's single-frame scene (release-point clearance, hold-streak press convergence,
+second-ball recoveries priced by the engine's turnover priors) are documented inline in
+`src/affordances/sim/`. Deterministic: same seed → identical 40-play campaign.
+
 ## Model in one paragraph
 
 Each player is 27 latent capacities `{mu, sigma}` (0–100, pop mean 50 / sd 15) across perception,

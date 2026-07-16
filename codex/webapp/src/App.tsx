@@ -5,6 +5,7 @@ import { MonteCarloScreen } from "./screens/MonteCarloScreen";
 import { PrescriptionScreen } from "./screens/PrescriptionScreen";
 import { RosterScreen } from "./screens/RosterScreen";
 import { ScenarioStudio } from "./screens/ScenarioStudio";
+import { AffordanceTheatre } from "./affordances/ui/AffordanceTheatre";
 import { DATA_SOURCE_LABEL } from "./data/source";
 import { useStore, type ScreenId } from "./state/store";
 import "./styles/layout.css";
@@ -15,6 +16,7 @@ const SCREENS = [
   { id: "montecarlo", index: "03", eyebrow: "Stress test", label: "Monte Carlo" },
   { id: "prescription", index: "04", eyebrow: "Constraint design", label: "CLA prescription" },
   { id: "closedloop", index: "05", eyebrow: "Adaptation proof", label: "Closed loop" },
+  { id: "affordances", index: "06", eyebrow: "Ecological stage", label: "Affordance theatre" },
 ] as const satisfies ReadonlyArray<{
   id: ScreenId;
   index: string;
@@ -28,6 +30,7 @@ const SCREEN_COMPONENTS: Record<ScreenId, React.ReactNode> = {
   montecarlo: <MonteCarloScreen />,
   prescription: <PrescriptionScreen />,
   closedloop: <ClosedLoopScreen />,
+  affordances: <AffordanceTheatre />,
 };
 
 export default function App() {
